@@ -125,11 +125,11 @@
                 },
                 {
                     "title": "Privacy",
-                    "url": "/#/privacy"
+                    "url": "/privacy/"
                 },
                 {
                     "title": "Terms of Service",
-                    "url": "/#/terms-of-service"
+                    "url": "/terms-of-service/"
                 }
             ]
         }
@@ -260,11 +260,11 @@
                 },
                 {
                     "title": "隐私策略",
-                    "url": "/#/privacy"
+                    "url": "/privacy/"
                 },
                 {
                     "title": "用户协议",
-                    "url": "/#/terms-of-service"
+                    "url": "/terms-of-service/"
                 }
             ]
         }
