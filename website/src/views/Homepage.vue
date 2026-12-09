@@ -171,9 +171,9 @@
           </svg>
         </button>
       </div>
-      <video v-if="previewOpen" :src="imageBase + 'site-demo.mp4'" :aria-label="copy.previewDescription"
+      <video v-if="previewOpen" :src="previewURL" :aria-label="copy.previewDescription"
         controls autoplay playsinline>
-        <a :href="imageBase + 'site-demo.mp4'">{{ copy.watchPreview }}</a>
+        <a :href="previewURL">{{ copy.watchPreview }}</a>
       </video>
     </dialog>
   </div>
@@ -194,6 +194,7 @@ export default {
     previewOpen: false,
     activeTool: null,
     imageBase,
+    previewURL: imageBase + "site-demo.mp4?v=5.2",
     storeURL
   }),
   computed: {
