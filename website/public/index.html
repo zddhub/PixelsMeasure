@@ -63,11 +63,31 @@
         <p><%- discovery.summary %></p>
         <p><a href="<%- discovery.storeURL %>"><%- discovery.copy.store %></a>. <%- discovery.download %></p>
         <h2 id="tools"><%- discovery.copy.tools %></h2>
+        <% if (discovery.features.length) { %>
         <ul>
           <% for (const feature of discovery.features) { %>
           <li><%- feature %></li>
           <% } %>
         </ul>
+        <% } %>
+        <% for (const tool of discovery.tools) { %>
+        <h3 id="<%- tool.id %>"><%- tool.title %></h3>
+        <% if (tool.mode === "spacing") { %>
+        <dl>
+          <dt>Mac</dt>
+          <dd><%- discovery.creative.mac %></dd>
+          <dt>iPhone &amp; iPad</dt>
+          <dd><%- discovery.creative.touch %></dd>
+        </dl>
+        <% } else if (tool.modes) { %>
+        <% for (const mode of tool.modes) { %>
+        <h4 id="<%- mode.id %>"><%- mode.title %></h4>
+        <p><%- mode.body %></p>
+        <% } %>
+        <% } else { %>
+        <p><%- tool.body %></p>
+        <% } %>
+        <% } %>
         <h2><%- discovery.copy.live.title %></h2>
         <p><%- discovery.copy.live.body %></p>
         <p><%- discovery.copy.live.permission %></p>
@@ -79,7 +99,8 @@
         </ol>
         <h2 id="download"><%- discovery.copy.download %></h2>
         <p><%- discovery.copy.requirements %></p>
-        <p><a href="<%- BASE_URL + discovery.guidePath %>" hreflang="en-US"><%- discovery.copy.guide %></a></p>
+        <p><a href="<%- BASE_URL + discovery.guidePath %>" hreflang="en-US"><%- discovery.copy.guide %></a> ·
+          <a href="<%- BASE_URL + discovery.changelogPath %>" hreflang="en-US"><%- discovery.copy.changelog %></a></p>
         <nav aria-label="<%- discovery.copy.language %>">
           <ul>
             <% for (const language of discovery.languages) { %>

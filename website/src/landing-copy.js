@@ -17,6 +17,7 @@ export const landingCopy = {
     siteNav: "Site navigation",
     footerNav: "Footer navigation",
     guide: "Product guide",
+    changelog: "Changelog",
     englishOnly: "English",
     pageTitle: "Pixel ruler for Mac, iPhone, and iPad",
     store: "Download on the App Store",
@@ -39,7 +40,7 @@ export const landingCopy = {
     pauseMotion: "Pause demos",
     resumeMotion: "Play demos",
     measurements: [
-      { mode: "object", title: "Object detection", body: "Draw around an icon or element to measure its visible bounds.", alt: "A red bounding box measures a paper plane at 156 by 110 pixels." },
+      { mode: "object", title: "Object detection", body: "Draw around an icon or element to measure its visible bounds.", alt: "A red box with square corners encloses the rounded rectangle." },
       { mode: "guides", title: "Guide snapping", body: "Line up guides with the edges of your design and read the distance between them.", alt: "Two blue guides snap to the cover edges, 216 pixels apart." },
       { mode: "cross", title: "Cross", body: "Compare two axes at once and read the pointer coordinates to spot controls that are a few pixels off.", alt: "Crosshair lines through the Card option reveal a five-pixel offset in neighboring controls." },
       { mode: "tolerance", title: "Edge detection tolerance", body: "Adjust detection sensitivity to look past shadows and low-contrast seams.", alt: "Changing tolerance from 8 to 32 moves the probe from a 336-pixel seam to the outer 480-pixel edge." }
@@ -72,18 +73,17 @@ export const landingCopy = {
       permission: "Live measurement uses macOS Screen Recording permission.",
       alt: "The PixelsMeasure menu in the Mac menu bar, with Start Measure highlighted."
     },
-    planScope: "Per document or live session",
+    planScope: "Per document or Mac Live Mode session",
     plans: [
       {
         name: "Free",
-        limit: "Pin up to 3 measurements",
-        features: ["Keep measuring with Probe and Cross after reaching the pin limit", "Save and share documents"]
+        limit: "Up to 3 measurements and 3 guides",
+        features: ["Object and Shape, Line and Angle, and snapping guides", "Crop and rotate images and copy measurements in batches"]
       },
       {
         name: "Pro",
-        limit: "Pin unlimited measurements",
-        features: ["Object detection and guide snapping", "Batch copy, crop, and rotate"],
-        note: "Try Pro tools in the sample document."
+        limit: "Unlimited measurements and guides",
+        features: ["Customize measurement appearance"]
       }
     ],
     download: "Download PixelsMeasure.",
@@ -96,6 +96,7 @@ export const landingCopy = {
     siteNav: "网站导航",
     footerNav: "页脚导航",
     guide: "产品指南",
+    changelog: "更新日志",
     englishOnly: "英文",
     pageTitle: "适用于 Mac、iPhone 和 iPad 的像素测量工具",
     store: "在 App Store 下载",
@@ -118,7 +119,7 @@ export const landingCopy = {
     pauseMotion: "暂停演示",
     resumeMotion: "播放演示",
     measurements: [
-      { mode: "object", title: "对象边界检测", body: "框选图标或元素，测量可见边界的尺寸。", alt: "红色选框标出纸飞机的尺寸为 156 × 110 像素。" },
+      { mode: "object", title: "对象检测", body: "框选图标或元素，测量可见边界的尺寸。", alt: "红色直角框包住圆角矩形。" },
       { mode: "guides", title: "参考线吸附", body: "将参考线对齐到设计稿的边缘，直接读取两条线之间的距离。", alt: "两条蓝色参考线吸附到封面两侧，间距为 216 像素。" },
       { mode: "cross", title: "十字准线", body: "同时检查水平和垂直对齐，并读取指针坐标，发现相差几个像素的控件。", alt: "十字准线穿过 Card 选项，显示附近控件相差 5 像素。" },
       { mode: "tolerance", title: "边缘检测容差", body: "调整边缘检测容差，让测量跨过阴影或低对比度的分隔线。", alt: "容差从 8 调到 32 后，探针从 336 像素的分隔线移至 480 像素的外边界。" }
@@ -151,18 +152,17 @@ export const landingCopy = {
       permission: "实时测量需要 macOS 屏幕录制权限。",
       alt: "Mac 菜单栏中的 PixelsMeasure 菜单，突出显示开始测量选项。"
     },
-    planScope: "每份文档或每次实时会话",
+    planScope: "每份文档或每次 Mac 实时测量",
     plans: [
       {
         name: "免费版",
-        limit: "最多固定 3 条测量结果",
-        features: ["达到固定上限后，仍可用探针和十字准线测量", "保存与分享文档"]
+        limit: "最多保存 3 条测量和 3 条参考线",
+        features: ["对象与形状测量、线段与夹角测量、可吸附的参考线", "裁剪和旋转图片，批量复制测量结果"]
       },
       {
         name: "Pro",
-        limit: "固定测量结果数量不限",
-        features: ["对象边界检测与参考线吸附", "批量复制、裁剪和旋转"],
-        note: "可在 App 内的示例文档中体验 Pro 工具。"
+        limit: "不限测量和参考线数量",
+        features: ["自定义测量外观"]
       }
     ],
     download: "下载 PixelsMeasure。",

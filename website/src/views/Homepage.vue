@@ -3,9 +3,12 @@
     <section class="pm-hero" aria-labelledby="pm-title">
       <div class="pm-wrap pm-hero-layout">
         <div class="pm-hero-copy">
-          <h1 id="pm-title">{{ copy.hero[0] }} <br>{{ copy.hero[1] }}</h1>
-          <p>{{ copy.intro }}</p>
-          <p class="pm-platform-note">{{ copy.platformNote }}</p>
+          <p class="pm-platform-note">
+            <span class="pm-platform-dot" aria-hidden="true"></span>
+            {{ copy.platformNote }}
+          </p>
+          <h1 id="pm-title">{{ copy.hero[0] }} <br><span class="pm-hero-accent">{{ copy.hero[1] }}</span></h1>
+          <p class="pm-hero-intro">{{ copy.intro }}</p>
           <div class="pm-hero-actions">
             <a class="pm-store" :href="storeURL">
               <img :src="storeBadge" :alt="copy.store">
@@ -40,27 +43,6 @@
       </div>
     </section>
 
-    <section id="spacing" class="pm-spacing" aria-labelledby="pm-spacing-title">
-      <div class="pm-wrap pm-section pm-spacing-inner">
-        <div class="pm-spacing-copy">
-          <p class="pm-release">PixelsMeasure 5.1+</p>
-          <h2 id="pm-spacing-title">{{ creative.spacingTitle }}</h2>
-          <dl class="pm-spacing-platforms">
-            <div>
-              <dt>Mac</dt>
-              <dd>{{ creative.mac }}</dd>
-            </div>
-            <div>
-              <dt>iPhone &amp; iPad</dt>
-              <dd>{{ creative.touch }}</dd>
-            </div>
-          </dl>
-        </div>
-        <img class="pm-spacing-image" :src="creativeBase + 'spacing-preview.jpg'"
-          :alt="creative.spacingAlt" width="1260" height="548" loading="lazy">
-      </div>
-    </section>
-
     <section id="workflow" class="pm-wrap pm-section" aria-labelledby="pm-workflow-title">
       <h2 id="pm-workflow-title">{{ copy.workflow }}</h2>
       <ol class="pm-workflow-grid">
@@ -79,26 +61,72 @@
       </ol>
       <p class="pm-workflow-extra">{{ copy.workflowExtra[0] }}<code>.pixelsmeasure</code>{{ copy.workflowExtra[1] }}</p>
       <article class="pm-live-workflow">
-        <div>
+        <div class="pm-live-copy">
           <h3>{{ copy.live.title }}</h3>
           <p>{{ copy.live.body }}</p>
           <p class="pm-note">{{ copy.live.permission }}</p>
         </div>
-        <img :src="imageBase + 'live-menu.jpg'" :alt="copy.live.alt" width="310" height="166" loading="lazy">
+        <div class="pm-live-media">
+          <img :src="imageBase + 'live-menu.jpg'" :alt="copy.live.alt" width="310" height="166" loading="lazy">
+        </div>
       </article>
     </section>
 
     <section id="tools" class="pm-tools" aria-labelledby="pm-tools-title">
       <div class="pm-wrap pm-section">
-        <h2 id="pm-tools-title">{{ copy.tools }}</h2>
-        <p class="pm-section-summary">{{ copy.toolsIntro }}</p>
+        <header class="pm-tools-heading">
+          <h2 id="pm-tools-title">{{ copy.tools }}</h2>
+          <p>{{ copy.toolsIntro }}</p>
+          <button type="button" class="pm-motion-toggle" @click="animationsPaused = !animationsPaused">
+            {{ animationsPaused ? copy.resumeMotion : copy.pauseMotion }}
+          </button>
+          <nav class="pm-tools-toc" :aria-label="copy.tools">
+            <a v-for="tool in tools" :key="tool.mode"
+              :href="'#' + tool.id"
+              :class="{ 'is-active': activeTool === tool.mode }">
+              <span class="pm-toc-dot" aria-hidden="true"></span>
+              <span>{{ tool.title }}</span>
+            </a>
+          </nav>
+        </header>
         <div class="pm-tools-grid">
-          <article v-for="tool in copy.measurements" :key="tool.mode" class="pm-measurement">
-            <measurement-artwork :mode="tool.mode" :label="tool.alt" :tolerance-label="copy.tolerance" :paused="animationsPaused || previewOpen"/>
-            <div>
+          <article v-for="tool in tools" :key="tool.mode" :id="tool.id"
+            :data-tool="tool.mode"
+            class="pm-measurement" :class="{ 'pm-measurement-spacing': tool.mode === 'spacing' }">
+            <template v-if="tool.modes">
               <h3>{{ tool.title }}</h3>
-              <p>{{ tool.body }}</p>
-            </div>
+              <div class="pm-object-modes">
+                <section v-for="mode in tool.modes" :id="mode.id" :key="mode.id" class="pm-object-mode">
+                  <h4>{{ mode.title }}</h4>
+                  <p>{{ mode.body }}</p>
+                  <div class="pm-measurement-art pm-object-stage">
+                    <measurement-artwork :mode="mode.mode" :label="mode.alt || mode.title"
+                      :paused="animationsPaused || previewOpen"/>
+                  </div>
+                </section>
+              </div>
+            </template>
+            <template v-else>
+              <div class="pm-measurement-copy">
+                <h3>{{ tool.title }}</h3>
+                <dl v-if="tool.mode === 'spacing'" class="pm-spacing-platforms">
+                  <div>
+                    <dt>Mac</dt>
+                    <dd>{{ creative.mac }}</dd>
+                  </div>
+                  <div>
+                    <dt>iPhone &amp; iPad</dt>
+                    <dd>{{ creative.touch }}</dd>
+                  </div>
+                </dl>
+                <p v-else>{{ tool.body }}</p>
+              </div>
+              <div class="pm-measurement-art pm-measurement-stage">
+                <measurement-artwork :mode="tool.mode === 'spacing' ? 'spacing-preview' : tool.mode"
+                  :label="tool.alt || tool.title"
+                  :tolerance-label="copy.tolerance" :paused="animationsPaused || previewOpen"/>
+              </div>
+            </template>
           </article>
         </div>
       </div>
@@ -114,13 +142,18 @@
           <img :src="storeBadge" :alt="copy.store">
         </a>
         <dl class="pm-plans">
-          <div v-for="plan in copy.plans" :key="plan.name">
+          <div v-for="(plan, index) in copy.plans" :key="plan.name" :class="{ 'pm-plan-pro': index === 1 }">
             <dt>{{ plan.name }}</dt>
             <dd>
               <strong class="pm-plan-limit">{{ plan.limit }}</strong>
               <span class="pm-plan-scope">{{ copy.planScope }}</span>
               <ul>
-                <li v-for="feature in plan.features" :key="feature">{{ feature }}</li>
+                <li v-for="feature in plan.features" :key="feature">
+                  <svg class="pm-plan-check" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>{{ feature }}</span>
+                </li>
               </ul>
               <span v-if="plan.note" class="pm-plan-note">{{ plan.note }}</span>
             </dd>
@@ -150,6 +183,7 @@
 import MeasurementArtwork from "../components/MeasurementArtwork.vue";
 import { copyFor, imageBase, storeURL } from "../landing-copy";
 import creativeCopy from "../locales/creative";
+import { measurementTools } from "../locales/geometry";
 import { defaultLocale } from "../site-locales";
 
 export default {
@@ -158,8 +192,8 @@ export default {
   data: () => ({
     animationsPaused: false,
     previewOpen: false,
+    activeTool: null,
     imageBase,
-    creativeBase: process.env.BASE_URL + "img/v5.1/",
     storeURL
   }),
   computed: {
@@ -169,11 +203,44 @@ export default {
     creative() {
       return creativeCopy[this.$i18n.locale] || creativeCopy[defaultLocale];
     },
+    tools() {
+      return measurementTools(this.$i18n.locale, this.copy.measurements, this.creative);
+    },
     storeBadge() {
       return process.env.BASE_URL + "img/app-store/" + this.$i18n.locale + ".svg";
     }
   },
+  mounted() {
+    window.addEventListener("scroll", this.scheduleToolSpy, { passive: true });
+    window.addEventListener("resize", this.scheduleToolSpy, { passive: true });
+    this.$nextTick(this.updateActiveTool);
+  },
+  beforeDestroy() {
+    window.removeEventListener("scroll", this.scheduleToolSpy);
+    window.removeEventListener("resize", this.scheduleToolSpy);
+    if (this.toolSpyFrame) cancelAnimationFrame(this.toolSpyFrame);
+  },
   methods: {
+    scheduleToolSpy() {
+      if (this.toolSpyFrame) return;
+      this.toolSpyFrame = requestAnimationFrame(() => {
+        this.toolSpyFrame = null;
+        this.updateActiveTool();
+      });
+    },
+    updateActiveTool() {
+      if (!this.$el) return;
+      const cards = this.$el.querySelectorAll(".pm-measurement[data-tool]");
+      if (!cards.length) return;
+      const probeY = window.innerHeight * 0.45;
+      let active = cards[0].dataset.tool;
+      cards.forEach(card => {
+        if (card.getBoundingClientRect().top <= probeY) {
+          active = card.dataset.tool;
+        }
+      });
+      this.activeTool = active;
+    },
     openPreview() {
       this.$refs.preview.showModal();
       this.previewOpen = true;

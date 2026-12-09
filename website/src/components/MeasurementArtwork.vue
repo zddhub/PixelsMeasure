@@ -2,7 +2,7 @@
   <svg class="pm-demo-canvas"
     :class="{ 'pm-demo-running': running && !paused && !pointer, 'pm-demo-live': pointer }"
     :viewBox="artworkViewBox"
-    role="img" :aria-label="label">
+    role="img" :aria-label="artworkLabel">
     <g v-if="mode === 'spacing'">
       <g v-for="swatch in swatches" :key="swatch.name"
         :transform="'translate(' + swatch.x + ' ' + swatch.y + ')'">
@@ -32,31 +32,86 @@
       </g>
     </g>
 
-    <g v-else-if="mode === 'object'">
-      <rect x="183" y="17" width="274" height="206" rx="18" fill="#ecf3ff" stroke="#dee8f9"/>
-      <defs>
-        <!-- The Creative paper-plane silhouette, normalized to the cropped photo. -->
-        <clipPath id="pm-paper-plane-outline" clipPathUnits="objectBoundingBox">
-          <polygon points="0,.1991 1,0 .3988,1 .2321,.7367 .0779,.7854 .1355,.5022"/>
-        </clipPath>
-      </defs>
-      <image :href="paperPlaneImage" x="242" y="58" width="156" height="110"
-        preserveAspectRatio="none" clip-path="url(#pm-paper-plane-outline)"/>
-      <rect class="pm-object-draft" x="218" y="38" width="204" height="152"
-        fill="#ff3b3010" stroke="var(--pm-probe-color)" stroke-dasharray="5 4"/>
+    <g v-else-if="isObjectExample">
+      <rect v-bind="objectBounds" :rx="objectRadius" fill="#b9ebd6"/>
+      <rect class="pm-object-selection" x="224" y="56" width="192" height="128"
+        fill="none" stroke="var(--pm-probe-color)" stroke-opacity=".55" stroke-dasharray="3 3"/>
       <g class="pm-object-result">
-        <rect x="242" y="58" width="156" height="110" fill="#ff3b3010" class="pm-red-line"/>
-        <g class="pm-red-tag" transform="translate(268 104)">
-          <g class="pm-tool-readout">
-            <rect width="104" height="24" rx="12"/>
-            <text x="52" y="12">156 × 110 px</text>
-          </g>
+        <rect v-bind="objectBounds" :rx="mode === 'shape' ? objectRadius : 0"
+          :fill="mode === 'object' ? 'var(--pm-probe-color)' : 'none'" fill-opacity=".2"
+          stroke="var(--pm-probe-color)" stroke-width="1.5"/>
+        <g class="pm-red-tag pm-document-tag" transform="translate(320 120)">
+          <rect :x="-objectLabelWidth / 2" y="-10" :width="objectLabelWidth" height="20" rx="10"/>
+          <text>{{ readout }}</text>
+        </g>
+      </g>
+    </g>
+
+    <g v-else-if="mode === 'spacing-preview'">
+      <rect x="24" y="26" width="312" height="148" class="pm-demo-interface"/>
+      <rect x="80" y="72" width="88" height="68" fill="#b9ebd6"/>
+      <rect x="232" y="72" width="88" height="68" fill="#c6d2ff"/>
+      <g class="pm-spacing-annotation">
+        <rect x="80" y="72" width="88" height="68"/>
+        <rect x="232" y="72" width="88" height="68"/>
+      </g>
+      <rect x="80" y="72" width="88" height="68" class="pm-spacing-target" stroke-dasharray="4.5 4.5"/>
+      <path class="pm-spacing-handles" d="M77 69h6v6h-6z M165 69h6v6h-6z M77 137h6v6h-6z M165 137h6v6h-6z"/>
+      <g class="pm-spacing-layer-gap">
+        <rect x="232" y="72" width="88" height="68" class="pm-spacing-target"/>
+        <path class="pm-spacing-line" d="M168 106H232M168 100v12M232 100v12"/>
+        <g class="pm-red-tag pm-document-tag" transform="translate(200 80)">
+          <rect x="-24" y="-10" width="48" height="20" rx="10"/>
+          <text>64 px</text>
+        </g>
+      </g>
+      <g class="pm-spacing-edge-gap">
+        <path class="pm-spacing-line" d="M24 106H80M24 100v12M80 100v12"/>
+        <g class="pm-red-tag pm-document-tag" transform="translate(52 80)">
+          <rect x="-24" y="-10" width="48" height="20" rx="10"/>
+          <text>56 px</text>
+        </g>
+      </g>
+      <path class="pm-spacing-pointer" d="M0 0l1 15 4-4 3 6 3-1.5-3-6 6-.5z"
+        fill="#172b4d" stroke="#fff" stroke-linejoin="round"/>
+    </g>
+
+    <g v-else-if="mode === 'line'">
+      <rect x="174" y="22" width="292" height="192" rx="16" class="pm-demo-interface"/>
+      <path d="M218 52v138M418 52v138M194 172h252M194 92h252" class="pm-demo-gridline"/>
+      <path d="M218 172L418 92V172Z" fill="#b9ebd6" stroke="#538a73" stroke-width="1.25"/>
+      <path class="pm-red-line pm-diagonal" d="M218 172L418 92" pathLength="1"/>
+      <circle class="pm-measure-point pm-first-point" cx="218" cy="172" r="4.5"/>
+      <g class="pm-geometry-result">
+        <circle class="pm-measure-point" cx="418" cy="92" r="4.5"/>
+        <g class="pm-red-tag" transform="translate(253 120)">
+          <rect width="130" height="24" rx="12"/>
+          <text x="65" y="12">{{ readout }}</text>
+        </g>
+      </g>
+    </g>
+
+    <g v-else-if="mode === 'angle'">
+      <rect x="174" y="22" width="292" height="192" rx="16" class="pm-demo-interface"/>
+      <path d="M252 44v146M200 158h244" class="pm-demo-gridline"/>
+      <path d="M420 158H252L304 68Z" fill="#c6d2ff" stroke="#6f83b5" stroke-width="1.25"/>
+      <circle class="pm-measure-point pm-first-point" cx="420" cy="158" r="4.5"/>
+      <g class="pm-angle-vertex">
+        <path class="pm-red-line" d="M420 158H252"/>
+        <circle class="pm-measure-point" cx="252" cy="158" r="4.5"/>
+      </g>
+      <g class="pm-geometry-result">
+        <path class="pm-red-line" d="M252 158L304 68M278 158A26 26 0 0 0 265 135.5" fill="none"/>
+        <circle class="pm-measure-point" cx="304" cy="68" r="4.5"/>
+        <g class="pm-red-tag" transform="translate(264 170)">
+          <rect width="44" height="24" rx="12"/>
+          <text x="22" y="12">{{ readout }}</text>
         </g>
       </g>
     </g>
 
     <g v-else-if="mode === 'guides'">
-      <rect x="169" y="15" width="302" height="200" rx="17" fill="#fff" stroke="#d4e5df"/>
+      <rect x="169" y="15" width="302" height="200" rx="17" class="pm-demo-interface"/>
       <defs>
         <linearGradient id="pm-cover-shade" x1="0%" x2="0%" y1="0%" y2="100%">
           <stop offset="42%" stop-color="#071a28" stop-opacity="0"/>
@@ -67,7 +122,7 @@
         <image :href="namtsoCoverImage" width="216" height="124" preserveAspectRatio="xMidYMid slice"/>
         <rect width="216" height="124" fill="url(#pm-cover-shade)"/>
         <text x="14" y="107" class="pm-cover-title">Along the coast</text>
-        <rect y="135" width="213" height="35" rx="5" fill="#f1f7f3" stroke="#d4e5df"/>
+        <rect y="135" width="213" height="35" rx="6" class="pm-demo-subcard"/>
         <text x="10" y="157" class="pm-canvas-meta">The weekend itinerary</text>
       </g>
       <path d="M212 8v215" class="pm-blue-line pm-guide-left" fill="none"/>
@@ -83,19 +138,19 @@
     </g>
 
     <g v-else-if="mode === 'cross'">
-      <rect x="171" y="15" width="298" height="210" rx="14" fill="#fff" stroke="#d9e1ed"/>
-      <path d="M171 48h298" stroke="#d9e1ed"/>
-      <circle cx="189" cy="31" r="3" fill="#95a2b4"/>
-      <circle cx="200" cy="31" r="3" fill="#95a2b4"/>
-      <circle cx="211" cy="31" r="3" fill="#95a2b4"/>
+      <rect x="171" y="15" width="298" height="210" rx="16" class="pm-demo-interface"/>
+      <path d="M171 48h298" class="pm-demo-divider"/>
+      <circle cx="189" cy="31" r="3" class="pm-demo-dot"/>
+      <circle cx="200" cy="31" r="3" class="pm-demo-dot"/>
+      <circle cx="211" cy="31" r="3" class="pm-demo-dot"/>
       <g v-for="(option, index) in paymentOptions" :key="option.name" :transform="option.position">
-        <rect width="119" height="61" rx="7" fill="#f8faff" stroke="#dee6f2"/>
-        <circle :cx="index === 2 ? 20 : 15" :cy="index === 1 ? 26 : 21" r="5" fill="white" stroke="#8b9cb3"/>
+        <rect width="119" height="61" rx="8" class="pm-demo-subcard"/>
+        <circle :cx="index === 2 ? 20 : 15" :cy="index === 1 ? 26 : 21" r="5" class="pm-demo-radio"/>
         <text x="32" :y="index === 1 ? 30 : 25" class="pm-canvas-meta">{{ option.name }}</text>
-        <path d="M15 43h61" stroke="#d5deeb" stroke-width="4" stroke-linecap="round"/>
+        <path d="M15 43h61" class="pm-demo-bar" stroke-width="4" stroke-linecap="round"/>
       </g>
       <path class="pm-red-line pm-cross-x" d="M208 10v220"/>
-      <path class="pm-red-line pm-cross-y" d="M162 85h316"/>
+      <path d="M162 85h316" class="pm-red-line pm-cross-y"/>
       <g class="pm-cross-readout">
         <g class="pm-red-tag" transform="translate(220 91)">
           <g class="pm-tool-readout">
@@ -108,13 +163,13 @@
 
     <g v-else>
       <!-- A half-scale layout represents the storyboard's 480-pixel dialog. -->
-      <rect x="200" y="28" width="240" height="172" rx="12" fill="#fff" stroke="#bfcbd9"/>
-      <path d="M200 61h240" stroke="#dce3ed"/>
-      <path d="M272 61v139h-60a12 12 0 0 1-12-12V61z" fill="#edf1f6"/>
-      <path d="M272 61v139" stroke="#e3e9f1"/>
+      <rect x="200" y="28" width="240" height="172" rx="14" class="pm-demo-interface"/>
+      <path d="M200 61h240" class="pm-demo-divider"/>
+      <path d="M272 61v139h-58a14 14 0 0 1-14-14V61z" class="pm-demo-sidebar"/>
+      <path d="M272 61v139" class="pm-demo-divider"/>
       <text x="214" y="49" class="pm-canvas-name">Export</text>
       <text x="288" y="86" class="pm-canvas-meta">Format</text>
-      <rect x="288" y="94" width="135" height="25" rx="5" fill="#f3f6fb" stroke="#dce3ed"/>
+      <rect x="288" y="94" width="135" height="25" rx="6" class="pm-demo-subcard"/>
       <text x="296" y="111" class="pm-canvas-meta">PNG</text>
       <g class="pm-tolerance-low">
         <path class="pm-red-line" d="M272 144H440m-168-6v12m168-12v12"/>
@@ -124,7 +179,11 @@
             <text x="31" y="11">336 px</text>
           </g>
         </g>
-        <text x="200" y="221" class="pm-canvas-meta">{{ toleranceLabel }}: 8</text>
+        <g transform="translate(200 207)">
+          <rect width="128" height="22" rx="11" class="pm-demo-pill-low"/>
+          <circle cx="14" cy="11" r="3.5" fill="var(--pm-probe-color)"/>
+          <text x="24" y="15" class="pm-canvas-meta pm-tolerance-badge-text">{{ toleranceLabel }}: 8</text>
+        </g>
       </g>
       <g class="pm-tolerance-high">
         <path class="pm-red-line" d="M200 144H440m-240-6v12m240-12v12"/>
@@ -134,7 +193,11 @@
             <text x="31" y="11">480 px</text>
           </g>
         </g>
-        <text x="200" y="221" class="pm-canvas-meta">{{ toleranceLabel }}: 32</text>
+        <g transform="translate(200 207)">
+          <rect width="134" height="22" rx="11" class="pm-demo-pill-high"/>
+          <circle cx="14" cy="11" r="3.5" fill="var(--pm-blue)"/>
+          <text x="24" y="15" class="pm-canvas-meta pm-tolerance-badge-text">{{ toleranceLabel }}: 32</text>
+        </g>
       </g>
     </g>
   </svg>
@@ -143,7 +206,6 @@
 <script>
 import { probeAt, roundedBoundsAt, visibleProbe } from "../measurement-probe";
 import { buildTextMask } from "../probe-text-mask";
-import paperPlaneImage from "../assets/creative-paper-plane.jpg";
 import namtsoCoverImage from "../assets/namtso-cover.jpg";
 
 const canvas = { x: 0, y: 0, width: 640, height: 250 };
@@ -184,6 +246,15 @@ const demoStops = [
   { time: 11000, x: gapCenter, y: 100 }
 ];
 const demoDuration = 11800;
+const objectBounds = { x: 240, y: 72, width: 160, height: 96 };
+const objectRadius = 26;
+const objectSize = `${objectBounds.width} × ${objectBounds.height} px`;
+const geometryReadouts = {
+  line: "215 px · ↗ 21.8°",
+  angle: "60°",
+  object: objectSize,
+  shape: `${objectSize} · R ${objectRadius} px`
+};
 
 export default {
   props: {
@@ -207,7 +278,8 @@ export default {
     cursorImage: process.env.BASE_URL + "img/v5/probe-crosshair.png",
     swatches,
     gapMarker,
-    paperPlaneImage,
+    objectBounds,
+    objectRadius,
     namtsoCoverImage,
     paymentOptions: [
       { name: "Card", position: "translate(193 64)" },
@@ -217,7 +289,21 @@ export default {
     ]
   }),
   computed: {
+    isObjectExample() {
+      return this.mode === "object" || this.mode === "shape";
+    },
+    objectLabelWidth() {
+      return this.mode === "shape" ? 138 : 84;
+    },
+    readout() {
+      return geometryReadouts[this.mode];
+    },
+    artworkLabel() {
+      return this.readout ? `${this.label} · ${this.readout}` : this.label;
+    },
     artworkViewBox() {
+      if (this.isObjectExample) return "208 40 224 160";
+      if (this.mode === "spacing-preview") return "0 0 360 200";
       if (this.mode !== "spacing") return "156 0 328 240";
 
       const { x, y, width, height } = this.spacingBounds;
@@ -286,9 +372,10 @@ export default {
       if (!label) return { lines };
 
       const { left, right } = edges;
+      const effectiveScale = Math.min(this.labelScale, 1.35);
       const labelWidth = label.length * 7 + 14;
-      const width = labelWidth * this.labelScale;
-      const height = 20 * this.labelScale;
+      const width = labelWidth * effectiveScale;
+      const height = 20 * effectiveScale;
       const minMargin = 4;
       const labelX = inGap ? (left + right - width) / 2
         : x + width + 16 > canvas.width ? x - width - 16 : x + 16;
@@ -311,7 +398,7 @@ export default {
 
       return {
         lines,
-        labelTransform: `translate(${leftEdge} ${topEdge}) scale(${this.labelScale})`,
+        labelTransform: `translate(${leftEdge} ${topEdge}) scale(${effectiveScale})`,
         labelWidth,
         label
       };

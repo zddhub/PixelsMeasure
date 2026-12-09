@@ -1,5 +1,5 @@
 <template>
-  <header class="pm-header">
+  <header class="pm-header" :class="{ 'pm-header-scrolled': scrolled }">
     <div class="pm-wrap pm-header-inner">
       <a class="pm-brand" :href="homeURL">
         <img :src="imageBase + 'app-icon.png'" alt="" width="32" height="32">
@@ -11,23 +11,30 @@
           {{ copy.nav[index] }}
         </a>
       </nav>
-      <select class="pm-language" v-model="locale" :aria-label="copy.language">
-        <option v-for="{ tag, label } in siteLocales" :key="tag" :value="tag" :lang="tag">{{ label }}</option>
-      </select>
+      <div class="pm-header-end">
+        <select class="pm-language" v-model="locale" :aria-label="copy.language">
+          <option v-for="{ tag, label } in siteLocales" :key="tag" :value="tag" :lang="tag">{{ label }}</option>
+        </select>
+        <a class="pm-header-cta" :href="storeURL" :tabindex="scrolled ? 0 : -1" :aria-hidden="!scrolled">
+          {{ copy.nav[2] }}
+        </a>
+      </div>
     </div>
   </header>
 </template>
 
 <script>
-import { copyFor, imageBase } from "../landing-copy";
+import { copyFor, imageBase, storeURL } from "../landing-copy";
 import { localePath, siteLocales } from "../site-locales";
 
 export default {
   data: () => ({
     imageBase,
+    storeURL,
     siteLocales,
     sections: ["workflow", "tools", "download"],
-    currentSection: window.location.hash.slice(1)
+    currentSection: window.location.hash.slice(1),
+    scrolled: false
   }),
   computed: {
     homeURL() {
@@ -48,13 +55,52 @@ export default {
   },
   mounted() {
     window.addEventListener("hashchange", this.updateCurrentSection);
+    window.addEventListener("scroll", this.scheduleScrollUpdate, { passive: true });
+    window.addEventListener("resize", this.scheduleScrollUpdate, { passive: true });
+    this.$nextTick(this.onScroll);
   },
   beforeDestroy() {
     window.removeEventListener("hashchange", this.updateCurrentSection);
+    window.removeEventListener("scroll", this.scheduleScrollUpdate);
+    window.removeEventListener("resize", this.scheduleScrollUpdate);
+    if (this.scrollFrame) cancelAnimationFrame(this.scrollFrame);
   },
   methods: {
     updateCurrentSection() {
       this.currentSection = window.location.hash.slice(1);
+    },
+    scheduleScrollUpdate() {
+      if (this.scrollFrame) return;
+      this.scrollFrame = requestAnimationFrame(() => {
+        this.scrollFrame = null;
+        this.onScroll();
+      });
+    },
+    onScroll() {
+      const hero = document.querySelector(".pm-hero");
+      const threshold = hero ? Math.max(24, hero.offsetHeight - 68) : 24;
+      this.scrolled = window.scrollY > threshold;
+
+      if (window.scrollY < Math.min(180, threshold * 0.5)) {
+        this.currentSection = "";
+        return;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48) {
+        this.currentSection = "download";
+        return;
+      }
+
+      const probeY = window.innerHeight * 0.28;
+      let matched = "";
+      for (const id of this.sections) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY) {
+          matched = id;
+        }
+      }
+      this.currentSection = matched;
     }
   }
 };

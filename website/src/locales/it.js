@@ -16,7 +16,7 @@ export default {
   tolerance: "Tolleranza", probeHint: "Sposta il puntatore per misurare", probeTouchHint: "Tocca un campione o uno spazio per misurarlo",
   pauseMotion: "Metti in pausa le demo", resumeMotion: "Riprendi le demo",
   measurements: measurements([
-    ["Rilevamento degli oggetti", "Traccia un riquadro attorno a un’icona o a un elemento per misurarne l’ingombro visibile.", "Un riquadro rosso mostra le dimensioni di un aeroplanino di carta: 156 × 110 pixel."],
+    ["Rilevamento degli oggetti", "Traccia un riquadro attorno a un’icona o a un elemento per misurarne l’ingombro visibile.", "Un riquadro rosso ad angoli retti racchiude il rettangolo arrotondato."],
     ["Guide magnetiche", "Aggancia le guide ai bordi del progetto e leggi subito la distanza tra le due.", "Due guide blu si agganciano ai bordi della copertina a 216 pixel di distanza."],
     ["Mirino", "Verifica l’allineamento su entrambi gli assi e usa le coordinate del puntatore per trovare scostamenti di pochi pixel.", "Il mirino passa per l’opzione Card e mostra uno scostamento di 5 pixel negli elementi vicini."],
     ["Tolleranza di rilevamento", "Regola la sensibilità per ignorare ombre e separazioni appena visibili.", "Con la tolleranza a 32 anziché 8, la sonda supera la separazione a 336 pixel e arriva al bordo esterno a 480 pixel."]
@@ -34,13 +34,14 @@ export default {
     permission: "Per misurare sullo schermo serve il permesso di registrazione dello schermo di macOS.",
     alt: "Menu di PixelsMeasure nella barra dei menu del Mac, con il comando per avviare la misurazione evidenziato."
   },
-  planScope: "Per documento o sessione a schermo",
+  planScope: "Per documento o sessione di misurazione dal vivo sul Mac",
   plans: [
-    { name: "Gratis", limit: "Fino a 3 misure fissate", features: ["Continua a misurare con sonda e mirino anche dopo aver raggiunto il limite", "Salva e condividi i documenti"] },
-    { name: "Pro", limit: "Fissa tutte le misure che vuoi", features: ["Rilevamento degli oggetti e guide magnetiche", "Copia multipla, ritaglio e rotazione"], note: "Prova gli strumenti Pro nel documento di esempio." }
+    { name: "Gratis", limit: "Fino a 3 misure e 3 guide", features: ["Misura di oggetti, forme, linee e angoli, con guide magnetiche", "Ritaglia e ruota le immagini e copia più misure insieme"] },
+    { name: "Pro", limit: "Misure e guide illimitate", features: ["Personalizza l’aspetto delle misure"] }
   ],
   download: "Scarica PixelsMeasure",
   requirements: "Richiede macOS 14, iOS 17, iPadOS 17 o versioni successive.",
   guide: "Guida al prodotto",
+  changelog: "Note di rilascio",
   footer: ["Informativa sulla privacy", "Termini di servizio", "Contatti", "GitHub", "Blog"]
 };

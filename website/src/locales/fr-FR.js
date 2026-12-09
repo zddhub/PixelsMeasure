@@ -16,7 +16,7 @@ export default {
   tolerance: "Tolérance", probeHint: "Déplacez le pointeur pour mesurer", probeTouchHint: "Touchez une carte ou un espace pour le mesurer",
   pauseMotion: "Mettre les démos en pause", resumeMotion: "Relancer les démos",
   measurements: measurements([
-    ["Détection d’objets", "Tracez un cadre autour d’une icône ou d’un élément pour en mesurer les contours visibles.", "Un cadre rouge indique les dimensions d’un avion en papier : 156 × 110 pixels."],
+    ["Détection d’objets", "Tracez un cadre autour d’une icône ou d’un élément pour en mesurer les contours visibles.", "Un cadre rouge à angles droits entoure le rectangle arrondi."],
     ["Guides magnétiques", "Les guides se calent sur les bords de la maquette. Lisez directement la distance qui les sépare.", "Deux guides bleus se calent sur les bords de la couverture, à 216 pixels l’un de l’autre."],
     ["Réticule", "Vérifiez l’alignement sur les deux axes et lisez les coordonnées du pointeur pour repérer les décalages de quelques pixels.", "Le réticule traverse l’option Card et révèle un décalage de 5 pixels entre les éléments voisins."],
     ["Tolérance de détection", "Réglez la sensibilité pour passer outre les ombres ou les séparations peu contrastées.", "En passant de 8 à 32, la sonde quitte la séparation à 336 pixels et atteint le bord extérieur à 480 pixels."]
@@ -34,13 +34,14 @@ export default {
     permission: "La mesure à l’écran nécessite l’autorisation d’enregistrement de l’écran de macOS.",
     alt: "Menu PixelsMeasure dans la barre des menus du Mac, avec la commande de lancement de la mesure en surbrillance."
   },
-  planScope: "Par document ou session à l’écran",
+  planScope: "Par document ou session de mesure en direct sur Mac",
   plans: [
-    { name: "Gratuit", limit: "Jusqu’à 3 mesures épinglées", features: ["Sonde et réticule utilisables même après avoir atteint la limite", "Enregistrement et partage de documents"] },
-    { name: "Pro", limit: "Mesures épinglées sans limite", features: ["Détection d’objets et guides magnétiques", "Copie groupée, recadrage et rotation"], note: "Essayez les outils Pro dans le document d’exemple." }
+    { name: "Gratuit", limit: "Jusqu’à 3 mesures et 3 guides", features: ["Mesure d’objets et de formes, de lignes et d’angles, et guides magnétiques", "Recadrez et faites pivoter les images, puis copiez plusieurs mesures à la fois"] },
+    { name: "Pro", limit: "Mesures et guides sans limite", features: ["Personnalisez l’apparence des mesures"] }
   ],
   download: "Télécharger PixelsMeasure",
   requirements: "Nécessite macOS 14, iOS 17, iPadOS 17 ou une version ultérieure.",
   guide: "Guide du produit",
+  changelog: "Notes de version",
   footer: ["Confidentialité", "Conditions d’utilisation", "Contact", "GitHub", "Blog"]
 };

@@ -16,7 +16,7 @@ export default {
   tolerance: "Toleranz", probeHint: "Bewege den Zeiger, um zu messen", probeTouchHint: "Tippe zum Messen auf eine Farbkarte oder einen Zwischenraum",
   pauseMotion: "Demos anhalten", resumeMotion: "Demos abspielen",
   measurements: measurements([
-    ["Objekterkennung", "Zieh einen Rahmen um ein Symbol oder Bedienelement, um seine sichtbaren Außenmaße zu bestimmen.", "Ein roter Rahmen zeigt die Maße eines Papierfliegers: 156 × 110 Pixel."],
+    ["Objekterkennung", "Zieh einen Rahmen um ein Symbol oder Bedienelement, um seine sichtbaren Außenmaße zu bestimmen.", "Ein roter Rahmen mit rechtwinkligen Ecken umschließt das abgerundete Rechteck."],
     ["Einrastende Hilfslinien", "Lass die Hilfslinien an den Kanten deines Entwurfs einrasten und lies den Abstand zwischen ihnen ab.", "Zwei blaue Hilfslinien rasten an den Kanten des Covers ein. Ihr Abstand beträgt 216 Pixel."],
     ["Fadenkreuz", "Prüfe beide Achsen zugleich. An den Zeigerkoordinaten erkennst du, ob ein Bedienelement um ein paar Pixel verrutscht ist.", "Das Fadenkreuz trifft die Option Card und zeigt einen Versatz von 5 Pixeln bei benachbarten Elementen."],
     ["Toleranz der Kantenerkennung", "Passe die Empfindlichkeit an, damit Schatten und schwach sichtbare Trennlinien die Messung nicht unterbrechen.", "Bei Toleranz 32 statt 8 misst die Sonde bis zur Außenkante bei 480 statt bis zur Trennlinie bei 336 Pixeln."]
@@ -34,13 +34,14 @@ export default {
     permission: "Dafür benötigt PixelsMeasure die macOS-Berechtigung zur Bildschirmaufnahme.",
     alt: "PixelsMeasure in der Mac-Menüleiste. Der Befehl zum Starten der Messung ist hervorgehoben."
   },
-  planScope: "Pro Dokument oder Bildschirmmessung",
+  planScope: "Pro Dokument oder Mac-Live-Sitzung",
   plans: [
-    { name: "Kostenlos", limit: "Bis zu 3 Messwerte anheften", features: ["Nach Erreichen des Limits mit Messsonde und Fadenkreuz weitermessen", "Dokumente speichern und teilen"] },
-    { name: "Pro", limit: "Beliebig viele Messwerte anheften", features: ["Objekterkennung und einrastende Hilfslinien", "Mehrere Messwerte auf einmal kopieren, zuschneiden und drehen"], note: "Teste die Pro-Werkzeuge im Beispieldokument." }
+    { name: "Kostenlos", limit: "Bis zu 3 Messungen und 3 Hilfslinien", features: ["Objekt- und Formmessung, Linien und Winkel, einrastende Hilfslinien", "Bilder zuschneiden und drehen, mehrere Messwerte auf einmal kopieren"] },
+    { name: "Pro", limit: "Unbegrenzt viele Messungen und Hilfslinien", features: ["Darstellung der Messungen anpassen"] }
   ],
   download: "PixelsMeasure laden",
   requirements: "Erfordert macOS 14, iOS 17, iPadOS 17 oder neuer.",
   guide: "Produktleitfaden",
+  changelog: "Versionshinweise",
   footer: ["Datenschutz", "Nutzungsbedingungen", "Kontakt", "GitHub", "Blog"]
 };

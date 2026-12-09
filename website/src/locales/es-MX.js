@@ -16,7 +16,7 @@ export default {
   tolerance: "Tolerancia", probeHint: "Mueve el puntero para medir", probeTouchHint: "Toca una muestra o un espacio para medirlo",
   pauseMotion: "Pausar demostraciones", resumeMotion: "Reanudar demostraciones",
   measurements: measurements([
-    ["Detección de objetos", "Dibuja un recuadro alrededor de un ícono o elemento para medir el área que ocupa a simple vista.", "Un recuadro rojo marca el tamaño de un avión de papel: 156 × 110 píxeles."],
+    ["Detección de objetos", "Dibuja un recuadro alrededor de un ícono o elemento para medir el área que ocupa a simple vista.", "Un marco rojo con esquinas rectas encierra el rectángulo redondeado."],
     ["Guías que se ajustan a los bordes", "Acerca las guías a los bordes de tu diseño para que se ajusten y lee la distancia entre ellas.", "Dos guías azules se ajustan a los bordes de la portada. Las separan 216 píxeles."],
     ["Cruz", "Revisa la alineación en ambos ejes. Usa las coordenadas del puntero para encontrar elementos desfasados por unos cuantos píxeles.", "La cruz pasa por la opción Card y revela un desfase de 5 píxeles en los controles cercanos."],
     ["Tolerancia de detección", "Ajusta la sensibilidad para que una sombra o una separación con poco contraste no corte la medición.", "Al subir la tolerancia de 8 a 32, la sonda pasa de la división a 336 píxeles al borde exterior a 480 píxeles."]
@@ -34,13 +34,14 @@ export default {
     permission: "Para medir en pantalla, necesitas dar permiso de grabación de pantalla en macOS.",
     alt: "Menú de PixelsMeasure en la barra de menús de la Mac, con la opción para empezar a medir resaltada."
   },
-  planScope: "Por documento o sesión en pantalla",
+  planScope: "Por documento o por sesión en vivo en Mac",
   plans: [
-    { name: "Gratis", limit: "Fija hasta 3 mediciones", features: ["Sigue midiendo con la sonda y la cruz al llegar al límite", "Guarda y comparte documentos"] },
-    { name: "Pro", limit: "Fija todas las mediciones que necesites", features: ["Detección de objetos y guías que se ajustan a los bordes", "Copia de varias medidas a la vez, recorte y rotación"], note: "Prueba las herramientas Pro en el documento de ejemplo." }
+    { name: "Gratis", limit: "Hasta 3 mediciones y 3 guías", features: ["Medición de objetos y formas, líneas y ángulos, y ajuste de guías", "Recorta y gira imágenes y copia varias mediciones a la vez"] },
+    { name: "Pro", limit: "Mediciones y guías ilimitadas", features: ["Personaliza la apariencia de las mediciones"] }
   ],
   download: "Descarga PixelsMeasure",
   requirements: "Requiere macOS 14, iOS 17, iPadOS 17 o una versión posterior.",
   guide: "Guía del producto",
+  changelog: "Notas de la versión",
   footer: ["Aviso de privacidad", "Términos del servicio", "Contacto", "GitHub", "Blog"]
 };

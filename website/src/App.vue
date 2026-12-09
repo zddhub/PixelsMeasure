@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div id="app" :data-theme="activeTheme">
     <app-header/>
     <main>
       <homepage/>
@@ -12,9 +12,15 @@
 import AppHeader from "./layout/AppHeader.vue";
 import AppFooter from "./layout/AppFooter.vue";
 import Homepage from "./views/Homepage.vue";
+import { resolvedTheme } from "./theme";
 
 export default {
-  components: { AppHeader, AppFooter, Homepage }
+  components: { AppHeader, AppFooter, Homepage },
+  computed: {
+    activeTheme() {
+      return resolvedTheme();
+    }
+  }
 };
 </script>
 

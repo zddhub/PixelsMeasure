@@ -1,10 +1,19 @@
-.pm-object-draft, .pm-tolerance-low { opacity: 0; }
+.pm-tolerance-low { opacity: 0; }
+.pm-object-selection, .pm-spacing-pointer { opacity: 0; }
+.pm-object-selection { transform-box: fill-box; transform-origin: top left; }
 .pm-demo-live { cursor: none; }
-.pm-object-draft { transform-origin: center; transform-box: fill-box; }
+.pm-measure-point { fill: var(--pm-probe-color); stroke: #fff; stroke-width: 1.25; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pm-demo-running .pm-object-draft { animation: pm-draw-selection 3.2s ease-in-out both infinite; }
-  .pm-demo-running .pm-object-result { animation: pm-object-fit 3.2s both infinite; }
+  .pm-demo-running .pm-diagonal { animation: pm-draw-line 3.8s ease-in-out both infinite; stroke-dasharray: 1; }
+  .pm-demo-running .pm-first-point { animation: pm-point-in 3.8s both infinite; }
+  .pm-demo-running .pm-angle-vertex { animation: pm-vertex-in 3.8s both infinite; }
+  .pm-demo-running .pm-geometry-result { animation: pm-object-fit 3.8s both infinite; }
+  .pm-demo-running .pm-object-selection { animation: pm-draw-selection 4s ease-in-out both infinite; }
+  .pm-demo-running .pm-object-result { animation: pm-object-fit 4s both infinite; }
+  .pm-demo-running .pm-spacing-layer-gap { animation: pm-preview-layer-gap 6.4s both infinite; }
+  .pm-demo-running .pm-spacing-edge-gap { animation: pm-preview-edge-gap 6.4s both infinite; }
+  .pm-demo-running .pm-spacing-pointer { animation: pm-preview-pointer 6.4s ease-in-out both infinite; }
   .pm-demo-running .pm-guide-left { animation: pm-left-snap 4s ease-in-out both infinite; }
   .pm-demo-running .pm-guide-right { animation: pm-right-snap 4s ease-in-out both infinite; }
   .pm-demo-running :is(.pm-guide-readout, .pm-cross-readout) { animation: pm-result-in 4s both infinite; }
@@ -14,36 +23,59 @@
   .pm-demo-running .pm-tolerance-high { animation: pm-high-tolerance 3.8s both infinite; }
 }
 
+@keyframes pm-point-in { 0%, 4% { opacity: 0; } 8%, 100% { opacity: 1; } }
+@keyframes pm-vertex-in { 0%, 14% { opacity: 0; } 18%, 100% { opacity: 1; } }
+@keyframes pm-draw-line { 0%, 8% { stroke-dashoffset: 1; } 32%, 100% { stroke-dashoffset: 0; } }
+
+@keyframes pm-object-fit { 0%, 30% { opacity: 0; } 37%, 100% { opacity: 1; } }
+
 @keyframes pm-draw-selection {
-  0% { opacity: 0; transform: scale(.03); transform-origin: 0 0; }
-  12% { opacity: 1; }
-  36% { transform: scale(1); transform-origin: 0 0; }
-  44% { opacity: 1; transform: scale(1); }
-  57%, 100% { opacity: 0; transform: scale(.765, .724); }
+  0% { opacity: 0; transform: scale(.04); }
+  8% { opacity: 1; }
+  24%, 32% { opacity: 1; transform: scale(1); }
+  39%, 100% { opacity: 0; transform: scale(1); }
 }
-@keyframes pm-object-fit { 0%, 53% { opacity: 0; } 60%, 100% { opacity: 1; } }
+
+@keyframes pm-preview-layer-gap {
+  0%, 19%, 53%, 100% { opacity: 0; }
+  23%, 49% { opacity: 1; }
+}
+
+@keyframes pm-preview-edge-gap {
+  0%, 69%, 100% { opacity: 0; }
+  73%, 96% { opacity: 1; }
+}
+
+@keyframes pm-preview-pointer {
+  0%, 6% { opacity: 0; transform: translate(122px, 150px); }
+  12% { opacity: 1; }
+  19%, 51% { opacity: 1; transform: translate(267px, 103px); }
+  60% { opacity: 1; transform: translate(164px, 44px); }
+  69%, 96% { opacity: 1; transform: translate(25px, 106px); }
+  100% { opacity: 0; transform: translate(25px, 106px); }
+}
 
 @keyframes pm-left-snap {
-  0%, 7% { transform: translateX(-40px); }
-  34% { transform: translateX(-16px); }
-  40%, 100% { transform: translateX(0); }
+  0%, 4% { transform: translateX(-40px); }
+  20% { transform: translateX(-16px); }
+  25%, 100% { transform: translateX(0); }
 }
 @keyframes pm-right-snap {
-  0%, 39% { opacity: 0; transform: translateX(-68px); }
-  45% { opacity: 1; transform: translateX(-68px); }
-  64% { transform: translateX(-16px); }
-  70%, 100% { opacity: 1; transform: translateX(0); }
+  0%, 24% { opacity: 0; transform: translateX(-68px); }
+  28% { opacity: 1; transform: translateX(-68px); }
+  40% { transform: translateX(-16px); }
+  45%, 100% { opacity: 1; transform: translateX(0); }
 }
-@keyframes pm-result-in { 0%, 71% { opacity: 0; } 79%, 100% { opacity: 1; } }
+@keyframes pm-result-in { 0%, 44% { opacity: 0; } 50%, 100% { opacity: 1; } }
 
 @keyframes pm-cross-x {
-  0%, 9% { transform: translateX(-29px); }
-  38%, 100% { transform: translateX(0); }
+  0%, 5% { transform: translateX(-29px); }
+  24%, 100% { transform: translateX(0); }
 }
 @keyframes pm-cross-y {
-  0%, 41% { transform: translateY(-58px); }
-  69%, 100% { transform: translateY(0); }
+  0%, 26% { transform: translateY(-58px); }
+  44%, 100% { transform: translateY(0); }
 }
 
-@keyframes pm-low-tolerance { 0%, 56% { opacity: 1; } 60%, 100% { opacity: 0; } }
-@keyframes pm-high-tolerance { 0%, 56% { opacity: 0; } 60%, 100% { opacity: 1; } }
+@keyframes pm-low-tolerance { 0%, 48% { opacity: 1; } 52%, 100% { opacity: 0; } }
+@keyframes pm-high-tolerance { 0%, 48% { opacity: 0; } 52%, 100% { opacity: 1; } }
