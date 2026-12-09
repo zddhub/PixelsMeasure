@@ -21,28 +21,44 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="apple-itunes-app" content="app-id=<%- discovery.storeAppID %>">
     <meta name="description" content="<%- discovery.summary %>">
     <link rel="canonical" href="<%- discovery.canonical %>">
     <% for (const language of discovery.languages) { %>
     <link rel="alternate" hreflang="<%- language.tag %>" href="<%- language.url %>">
     <% } %>
     <link rel="alternate" hreflang="x-default" href="<%- discovery.homeURL %>">
-    <link rel="describedby" href="<%- BASE_URL %>llms.txt">
+    <link rel="describedby" href="<%- BASE_URL %>llms.txt" hreflang="en-US">
+    <link rel="alternate" type="text/markdown" href="<%- BASE_URL %>llms-full.txt" hreflang="en-US" title="PixelsMeasure full Markdown reference">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PixelsMeasure">
+    <meta property="og:locale" content="<%- discovery.ogLocale %>">
+    <% for (const language of discovery.languages) { if (language.tag === discovery.locale) continue; %>
+    <meta property="og:locale:alternate" content="<%- language.ogLocale %>">
+    <% } %>
     <meta property="og:title" content="<%- discovery.title %>">
     <meta property="og:description" content="<%- discovery.summary %>">
     <meta property="og:url" content="<%- discovery.canonical %>">
     <meta property="og:image" content="<%- discovery.homeURL + discovery.image %>">
-    <meta property="og:image:alt" content="A workshop mockup annotated with pixel measurements in PixelsMeasure">
+    <meta property="og:image:width" content="<%- discovery.imageWidth %>">
+    <meta property="og:image:height" content="<%- discovery.imageHeight %>">
+    <meta property="og:image:alt" content="<%- discovery.imageAlt %>">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%- discovery.title %>">
+    <meta name="twitter:description" content="<%- discovery.summary %>">
+    <meta name="twitter:image" content="<%- discovery.homeURL + discovery.image %>">
+    <meta name="twitter:image:alt" content="<%- discovery.imageAlt %>">
     <script type="application/ld+json"><%= discovery.jsonLD %></script>
     <meta name="author" content="zddhub">
+    <meta name="theme-color" content="#172b4d">
+    <link rel="manifest" href="<%= BASE_URL %>manifest.json">
     <link rel="icon" href="<%= BASE_URL %>favicon.ico">
-    <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon-152x152.png">
+    <link rel="apple-touch-icon" href="<%= BASE_URL %>img/icons/apple-touch-icon-152x152.png">
     <title><%- discovery.title %></title>
     <link rel="stylesheet" href="<%- BASE_URL %>product-reference.css">
     <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..750&amp;display=swap" rel="stylesheet">
 
     <!-- Google tag (gtag.js) -->
@@ -57,8 +73,9 @@
   </head>
   <body>
     <div id="app">
-      <main class="pm-reference">
-        <h1>PixelsMeasure</h1>
+      <div class="pm-reference">
+        <main>
+          <h1>PixelsMeasure</h1>
         <p><%- discovery.copy.hero.join(" ") %></p>
         <p><%- discovery.summary %></p>
         <p><a href="<%- discovery.storeURL %>"><%- discovery.copy.store %></a>. <%- discovery.download %></p>
@@ -97,18 +114,49 @@
           <li><strong><%- step.title %></strong> <%- step.body %></li>
           <% } %>
         </ol>
+        <% if (discovery.copy.workflowExtra) { %>
+        <p><%- discovery.copy.workflowExtra[0] %><code>.pixelsmeasure</code><%- discovery.copy.workflowExtra[1] %></p>
+        <% } %>
         <h2 id="download"><%- discovery.copy.download %></h2>
         <p><%- discovery.copy.requirements %></p>
-        <p><a href="<%- BASE_URL + discovery.guidePath %>" hreflang="en-US"><%- discovery.copy.guide %></a> ·
-          <a href="<%- BASE_URL + discovery.changelogPath %>" hreflang="en-US"><%- discovery.copy.changelog %></a></p>
-        <nav aria-label="<%- discovery.copy.language %>">
-          <ul>
-            <% for (const language of discovery.languages) { %>
-            <li><a lang="<%- language.tag %>" hreflang="<%- language.tag %>" href="<%- BASE_URL + language.path %>"><%- language.label %></a></li>
-            <% } %>
-          </ul>
-        </nav>
-      </main>
+        <% if (discovery.copy.plans && discovery.copy.plans.length) { %>
+        <dl>
+          <% for (const plan of discovery.copy.plans) { %>
+          <dt><%- plan.name %></dt>
+          <dd>
+            <strong><%- plan.limit %></strong> (<%- discovery.copy.planScope %>)
+            <ul>
+              <% for (const item of plan.features) { %>
+              <li><%- item %></li>
+              <% } %>
+            </ul>
+          </dd>
+          <% } %>
+        </dl>
+        <% } %>
+        </main>
+        <footer>
+          <nav aria-label="<%- discovery.copy.footerNav %>">
+            <ul>
+              <li><a href="<%- BASE_URL + discovery.guidePath %>" hreflang="en-US"><%- discovery.copy.guide %></a></li>
+              <li><a href="<%- BASE_URL + discovery.changelogPath %>" hreflang="en-US"><%- discovery.copy.changelog %></a></li>
+              <li><a href="<%- BASE_URL %>privacy/" hreflang="en-US"><%- discovery.copy.footer[0] %></a></li>
+              <li><a href="<%- BASE_URL %>terms-of-service/" hreflang="en-US"><%- discovery.copy.footer[1] %></a></li>
+              <li><a href="mailto:<%- discovery.supportEmail %>"><%- discovery.copy.footer[2] %></a></li>
+              <li><a href="<%- discovery.repositoryURL %>"><%- discovery.copy.footer[3] %></a></li>
+              <li><a href="<%- discovery.authorURL %>"><%- discovery.copy.footer[4] %></a></li>
+              <li><a href="<%- BASE_URL %>llms.txt" hreflang="en-US">llms.txt</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="<%- discovery.copy.language %>">
+            <ul>
+              <% for (const language of discovery.languages) { %>
+              <li><a lang="<%- language.tag %>" hreflang="<%- language.tag %>" href="<%- BASE_URL + language.path %>"><%- language.label %></a></li>
+              <% } %>
+            </ul>
+          </nav>
+        </footer>
+      </div>
     </div>
     <!-- built files will be auto injected -->
   </body>

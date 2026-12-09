@@ -41,7 +41,23 @@ module.exports = {
     themeColor: '#172b4d',
     msTileColor: '#172b4d',
     appleMobileWebAppCapable: 'yes',
-    appleMobileWebAppStatusBarStyle: '#172b4d'
+    appleMobileWebAppStatusBarStyle: '#172b4d',
+    workboxOptions: {
+      exclude: [
+        /\.map$/,
+        /img\/icons\//,
+        /favicon\.ico$/,
+        /manifest\.json$/,
+        /^CNAME$/,
+        /^404\.html$/,
+        /^press\//,
+        /\.mp4$/,
+        /\.gif$/,
+        /\.pixelsmeasure$/,
+        /\.(?:eot|ttf|woff)$/,
+        /(?:fontawesome-webfont|nucleo-icons)\..*\.svg$/
+      ]
+    }
   },
   css: {
     // Enable CSS source maps.

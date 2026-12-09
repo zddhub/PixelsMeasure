@@ -2,7 +2,8 @@
   box-sizing: border-box;
 }
 
-body.pm-reference {
+body.pm-reference,
+#app > .pm-reference {
   --ref-ink: #0f172a;
   --ref-muted: #334155;
   --ref-blue: #1d4ed8;
@@ -24,7 +25,8 @@ body.pm-reference {
 }
 
 @media (prefers-color-scheme: dark) {
-  body.pm-reference {
+  body.pm-reference,
+#app > .pm-reference {
     --ref-ink: #f2f7ff;
     --ref-muted: #bfd3ec;
     --ref-blue: #60a5fa;
@@ -166,6 +168,10 @@ body.pm-reference {
   border-top: 1px solid var(--ref-rule);
   margin-top: 2.75rem;
   padding-top: 1.5rem;
+}
+
+.pm-reference footer nav + nav {
+  margin-top: 0.85rem;
 }
 
 .pm-reference footer ul {

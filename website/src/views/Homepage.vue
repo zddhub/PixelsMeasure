@@ -11,7 +11,7 @@
           <p class="pm-hero-intro">{{ copy.intro }}</p>
           <div class="pm-hero-actions">
             <a class="pm-store" :href="storeURL">
-              <img :src="storeBadge" :alt="copy.store">
+              <img :src="storeBadge" :alt="copy.store" :width="storeBadgeWidth" height="40">
             </a>
             <button class="pm-preview-button" type="button" aria-haspopup="dialog" @click="openPreview">
               <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
@@ -139,7 +139,7 @@
           <p>{{ copy.requirements }}</p>
         </div>
         <a class="pm-store pm-download-store" :href="storeURL">
-          <img :src="storeBadge" :alt="copy.store">
+          <img :src="storeBadge" :alt="copy.store" :width="storeBadgeWidth" height="40">
         </a>
         <dl class="pm-plans">
           <div v-for="(plan, index) in copy.plans" :key="plan.name" :class="{ 'pm-plan-pro': index === 1 }">
@@ -208,6 +208,10 @@ export default {
     },
     storeBadge() {
       return process.env.BASE_URL + "img/app-store/" + this.$i18n.locale + ".svg";
+    },
+    storeBadgeWidth() {
+      const widths = { "zh-Hans": 109, "zh-Hant": 109, ja: 109, "fr-FR": 127, ko: 130 };
+      return widths[this.$i18n.locale] || 120;
     }
   },
   mounted() {

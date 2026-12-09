@@ -14,19 +14,52 @@ const guidePath = "guide/";
 const guideURL = new URL(guidePath, homeURL).href;
 const changelogPath = "changelog/";
 const changelogURL = homeURL + changelogPath;
-const storeURL = "https://apps.apple.com/app/pixelsmeasure/id1638740542";
+const storeAppID = "1638740542";
+const storeURL = `https://apps.apple.com/app/pixelsmeasure/id${storeAppID}`;
 const repositoryURL = "https://github.com/zddhub/PixelsMeasure";
+const authorURL = "https://zddhub.com";
+const supportEmail = "pixelsmeasure@gmail.com";
+const latestRelease = appReleases[0];
 const title = "PixelsMeasure — Pixel ruler for Mac, iPhone, and iPad";
 const summary = "PixelsMeasure is a pixel ruler for Mac, iPhone, and iPad. Measure widths, heights, gaps, and alignment in screenshots, photos, and mockups, or directly on the Mac screen.";
 const systems = ["macOS 14 or later", "iOS 17 or later", "iPadOS 17 or later"];
 const download = "Free to download with optional PixelsMeasure Pro purchases.";
 const image = "img/v5/workflow-workshop-annotated.png";
+const imageWidth = 720;
+const imageHeight = 488;
+const imageAlt = "A workshop mockup annotated with pixel measurements in PixelsMeasure";
 const policies = [
-  { path: "privacy/", source: "Privacy.md", label: "Privacy policy" },
-  { path: "terms-of-service/", source: "tos.md", label: "Terms of service" }
+  {
+    path: "privacy/",
+    source: "Privacy.md",
+    label: "Privacy policy",
+    description: "Learn how PixelsMeasure handles images, macOS Screen Recording permission, iCloud Drive documents, App Store purchases, and support requests."
+  },
+  {
+    path: "terms-of-service/",
+    source: "tos.md",
+    label: "Terms of service",
+    description: "Read the PixelsMeasure terms of service covering Free and Pro access, App Store subscriptions, Lifetime purchases, refunds, and system compatibility."
+  }
 ];
+const ogLocaleMap = {
+  "en-US": "en_US",
+  "zh-Hans": "zh_CN",
+  "zh-Hant": "zh_TW",
+  "fr-FR": "fr_FR",
+  "de-DE": "de_DE",
+  it: "it_IT",
+  ja: "ja_JP",
+  ko: "ko_KR",
+  ru: "ru_RU",
+  "es-MX": "es_MX"
+};
 const languages = siteLocales.map(({ tag, label }) => ({
-  tag, label, path: localePath(tag), url: homeURL + localePath(tag)
+  tag,
+  ogLocale: ogLocaleMap[tag] || tag.replace("-", "_"),
+  label,
+  path: localePath(tag),
+  url: homeURL + localePath(tag)
 }));
 
 const sections = [
@@ -77,34 +110,47 @@ const links = [
   { text: "Changelog", url: changelogURL },
   ...policies.map(({ path, label }) => ({ text: label, url: homeURL + path })),
   { text: "Report an issue", url: repositoryURL + "/issues" },
-  { text: "Email support", url: "mailto:pixelsmeasure@gmail.com" }
+  { text: "Email support", url: `mailto:${supportEmail}` }
 ];
 
 const software = {
-  "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "@id": homeURL + "#pixelsmeasure",
   name: "PixelsMeasure",
   description: summary,
   url: homeURL,
   image: homeURL + image,
+  screenshot: [
+    homeURL + "img/v5/workflow-workshop-annotated.png",
+    homeURL + "img/v5/workflow-workshop-measure.png"
+  ],
   applicationCategory: "DeveloperApplication",
   operatingSystem: systems,
+  softwareVersion: latestRelease.version,
+  releaseNotes: changelogURL,
   downloadUrl: storeURL,
-  sameAs: [storeURL],
+  sameAs: [storeURL, repositoryURL],
+  author: {
+    "@type": "Person",
+    name: "zddhub",
+    url: authorURL
+  },
   offers: {
     "@type": "Offer",
-    price: 0,
+    price: "0",
     priceCurrency: "USD",
+    availability: "https://schema.org/InStock",
     url: storeURL,
     description: download
   },
   featureList: [
     "Live screen measurement on Mac",
     "Measure pixel dimensions, gaps, alignment, and coordinates in images",
+    "Object bounding box and Shape measurement for corner radii, circles, and polygons",
+    "Line length and inclination, Angle measurement, and guide snapping",
+    "Spacing previews and drag duplication with live gap readouts",
     "Editable measurement layers and .pixelsmeasure documents",
-    "Export annotated PNG and copy measurements as CSS, JSON, or plain text",
-    "Object and area measurement and guide snapping"
+    "Export annotated PNG and copy measurements as CSS, JSON, or plain text"
   ]
 };
 
@@ -112,16 +158,61 @@ const escapeHTML = value => value.replace(/[&<>"']/g, character => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[character]);
 
-function referenceHTML({ path, title, description, head = "", content, footer = "" }, base) {
+const serializeJSONLD = data => JSON.stringify(data).replace(/</g, "\\u003c");
+
+function breadcrumbList(pageTitle, pageURL) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "PixelsMeasure",
+        item: homeURL
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: pageTitle,
+        item: pageURL
+      }
+    ]
+  };
+}
+
+function referenceHTML({ path, title, description, markdownPath = "", jsonLD = null, head = "", content, footer = "" }, base) {
+  const canonical = homeURL + path;
+  const fullImageURL = homeURL + image;
+  const metaDescription = description || summary;
   return `<!DOCTYPE html>
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHTML(title)}</title>${description ? `\n  <meta name="description" content="${escapeHTML(description)}">` : ""}
-  <link rel="canonical" href="${homeURL + path}">
-  ${head}
+  <meta name="apple-itunes-app" content="app-id=${storeAppID}">
+  <title>${escapeHTML(title)}</title>
+  <meta name="description" content="${escapeHTML(metaDescription)}">
+  <link rel="canonical" href="${canonical}">
+  <link rel="describedby" href="${base}llms.txt">${markdownPath ? `\n  <link rel="alternate" type="text/markdown" href="${base}${markdownPath}">` : ""}
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="PixelsMeasure">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="${escapeHTML(title)}">
+  <meta property="og:description" content="${escapeHTML(metaDescription)}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${fullImageURL}">
+  <meta property="og:image:width" content="${imageWidth}">
+  <meta property="og:image:height" content="${imageHeight}">
+  <meta property="og:image:alt" content="${escapeHTML(imageAlt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHTML(title)}">
+  <meta name="twitter:description" content="${escapeHTML(metaDescription)}">
+  <meta name="twitter:image" content="${fullImageURL}">
+  <meta name="twitter:image:alt" content="${escapeHTML(imageAlt)}">${jsonLD ? `\n  <script type="application/ld+json">${serializeJSONLD(jsonLD)}</script>` : ""}${head ? `\n  ${head}` : ""}
   <link rel="icon" href="${base}favicon.ico">
+  <link rel="apple-touch-icon" href="${base}img/icons/apple-touch-icon-152x152.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${base}product-reference.css">
 </head>
@@ -150,12 +241,36 @@ function guideHTML(base) {
   const resources = links.map(({ text, url }) =>
     `<li><a href="${escapeHTML(url.startsWith(homeURL) ? base + url.slice(homeURL.length) : url)}">${escapeHTML(text)}</a></li>`
   ).join("\n");
+  const pageTitle = "PixelsMeasure Product Guide";
+  const pageDescription = "Learn how to measure your Mac screen, check pixel dimensions in screenshots, and save, export, or share your measurements with PixelsMeasure.";
   return referenceHTML({
     path: guidePath,
-    title: "PixelsMeasure Product Guide",
-    description: "Learn how to measure your Mac screen, check pixel dimensions in screenshots, and save, export, or share your measurements with PixelsMeasure.",
-    head: `<link rel="alternate" type="text/markdown" href="${base}${guidePath}index.md">
-  <link rel="describedby" href="${base}llms.txt">`,
+    title: pageTitle,
+    description: pageDescription,
+    markdownPath: guidePath + "index.md",
+    jsonLD: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "FAQPage",
+          "@id": guideURL + "#faq",
+          url: guideURL,
+          name: pageTitle,
+          description: pageDescription,
+          inLanguage: "en-US",
+          about: { "@id": homeURL + "#pixelsmeasure" },
+          mainEntity: sections.map(({ heading, answer }) => ({
+            "@type": "Question",
+            name: heading,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: answer
+            }
+          }))
+        },
+        breadcrumbList(pageTitle, guideURL)
+      ]
+    },
     content: `
     <h1>PixelsMeasure Product Guide</h1>
     <p class="pm-ref-lead">${escapeHTML(summary)}</p>
@@ -175,17 +290,49 @@ function guideMarkdown() {
   return [
     "# PixelsMeasure Product Guide",
     summary,
-    `[Official product guide](${guideURL}) · [App Store](${storeURL}). ${download}`,
+    `[Official product guide](${guideURL}) · [App Store](${storeURL}) · Current version: ${latestRelease.version}. ${download}`,
     ...answers,
     "## Download and support",
     resources.join("\n")
   ].join("\n\n") + "\n";
 }
 
-function policyHTML({ path, source }, base) {
-  const content = readFileSync(join(__dirname, "..", source), "utf8");
-  const title = content.match(/^# (.+)$/m)[1];
-  return referenceHTML({ path, title, content: markdown.render(content) }, base);
+function policyMarkdown({ source }) {
+  return readFileSync(join(__dirname, "..", source), "utf8").trim() + "\n";
+}
+
+function policyHTML(policy, base) {
+  const { path, description } = policy;
+  const content = policyMarkdown(policy);
+  const pageTitle = content.match(/^# (.+)$/m)[1];
+  const pageURL = homeURL + path;
+  return referenceHTML({
+    path,
+    title: pageTitle,
+    description,
+    markdownPath: path + "index.md",
+    jsonLD: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": pageURL + "#webpage",
+          url: pageURL,
+          name: pageTitle,
+          description,
+          inLanguage: "en-US",
+          about: { "@id": homeURL + "#pixelsmeasure" }
+        },
+        breadcrumbList(pageTitle, pageURL)
+      ]
+    },
+    content: markdown.render(content),
+    footer: `<footer><nav aria-label="More about PixelsMeasure"><ul>
+      <li><a href="${base}">Home</a></li>
+      <li><a href="${base}${guidePath}">Product guide</a></li>
+      <li><a href="${base}${changelogPath}">Changelog</a></li>
+    </ul></nav></footer>`
+  }, base);
 }
 
 function changelogHTML(base) {
@@ -207,10 +354,28 @@ function changelogHTML(base) {
       <p><a href="${escapeHTML(source)}">${escapeHTML(platform)} version history on the App Store</a></p>`;
   }).join("\n");
 
+  const pageTitle = "PixelsMeasure Changelog";
+  const pageDescription = "See what’s new in PixelsMeasure for Mac, iPhone, and iPad.";
   return referenceHTML({
     path: changelogPath,
-    title: "PixelsMeasure Changelog",
-    description: "See what’s new in PixelsMeasure for Mac, iPhone, and iPad.",
+    title: pageTitle,
+    description: pageDescription,
+    markdownPath: changelogPath + "index.md",
+    jsonLD: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": changelogURL + "#webpage",
+          url: changelogURL,
+          name: pageTitle,
+          description: pageDescription,
+          inLanguage: "en-US",
+          about: { "@id": homeURL + "#pixelsmeasure" }
+        },
+        breadcrumbList(pageTitle, changelogURL)
+      ]
+    },
     content: `
     <h1>Changelog</h1>
     <nav class="pm-ref-toc" aria-label="Versions"><ul>
@@ -225,38 +390,198 @@ function changelogHTML(base) {
   `,
     footer: `<footer><nav aria-label="More about PixelsMeasure"><ul>
       <li><a href="${base}${guidePath}">Product guide</a></li>
+      <li><a href="${base}privacy/">Privacy policy</a></li>
+      <li><a href="${base}terms-of-service/">Terms of service</a></li>
     </ul></nav></footer>`
   }, base);
 }
 
-function discoveryAssets(base) {
-  const policyPages = policies.map(policy => [policy.path + "index.html", policyHTML(policy, base)]);
-  const urls = [...languages.map(({ url }) => url), guideURL, changelogURL, ...policies.map(({ path }) => homeURL + path)];
-  return {
-    "robots.txt": `User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,
-    "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${urls.map(url => `<url><loc>${url}</loc></url>`).join("\n  ")}\n</urlset>\n`,
-    "llms.txt": `# PixelsMeasure
+function changelogMarkdown() {
+  const recent = appReleases.map(({ version, title, notes }) =>
+    `## ${version} · ${title}\n\n${notes.map(note => `- ${note}`).join("\n")}`
+  );
+  const earlier = appReleaseHistory.map(({ platform, source, releases }) => {
+    const entries = releases.map(([version, date, details]) =>
+      `- **${version}** (${date})${details ? ` — ${details}` : ""}`
+    ).join("\n");
+    return `### ${platform}\n\n${entries}\n\n[${platform} version history on the App Store](${source})`;
+  });
+  return [
+    "# PixelsMeasure Changelog",
+    `Release notes for PixelsMeasure on Mac, iPhone, and iPad. [Web version](${changelogURL}) · [App Store](${storeURL}).`,
+    ...recent,
+    "## Earlier releases",
+    ...earlier
+  ].join("\n\n") + "\n";
+}
+
+function llmsTxt() {
+  const localizedLinks = languages
+    .filter(({ tag }) => tag !== defaultLocale)
+    .map(({ label, tag, url }) => `- [${label} (${tag})](${url})`)
+    .join("\n");
+  return `# PixelsMeasure
 
 > ${summary}
 
-${download}
+- Current version: ${latestRelease.version}
+- Supported platforms: ${systems.join(", ")}
+- Pricing: ${download}
+- App Store: ${storeURL}
+- Support: mailto:${supportEmail}
 
-## Product
+## Documentation
 
+- [Full Markdown Reference (llms-full.txt)](${homeURL}llms-full.txt): Single-file reference with product overview, tools, Free vs Pro, Product Guide Q&A, Changelog, Privacy Policy, and Terms of Service.
 - [Product guide (Markdown)](${guideURL}index.md): Platforms, measurement workflows, exports, Free and Pro, and privacy.
 - [Product guide (HTML)](${guideURL}): The same facts on a page with links to individual answers.
-- [Changelog](${changelogURL}): Release notes for recent versions of PixelsMeasure.
-- [App Store](${storeURL}): Download, current release, and regional purchase options.
+- [Changelog (Markdown)](${changelogURL}index.md): Release notes for recent and earlier versions of PixelsMeasure.
+- [Changelog (HTML)](${changelogURL}): Formatted version history for Mac, iPhone, and iPad.
 
-## Support
+## Legal and Support
 
-- [Privacy policy](${homeURL}privacy/): On-device processing, screen capture, and document storage.
+- [Privacy policy (Markdown)](${homeURL}privacy/index.md): On-device processing, screen capture, and document storage.
+- [Privacy policy (HTML)](${homeURL}privacy/): Formatted privacy policy page.
+- [Terms of service (Markdown)](${homeURL}terms-of-service/index.md): Free and Pro access, subscriptions, Lifetime purchase, and compatibility.
+- [Terms of service (HTML)](${homeURL}terms-of-service/): Formatted terms of service page.
 - [Issue tracker](${repositoryURL}/issues): Public bug reports and feature requests.
-`,
+
+## Optional
+
+Localized homepage versions:
+${localizedLinks}
+`;
+}
+
+function llmsFullTxt() {
+  const copy = landingCopy[defaultLocale];
+  const creative = creativeCopy[defaultLocale];
+  const tools = measurementTools(defaultLocale, copy.measurements, creative);
+  const toolsList = tools.map(tool => {
+    if (tool.mode === "spacing") {
+      return `### ${tool.title}\n\n- **Mac:** ${creative.mac}\n- **iPhone & iPad:** ${creative.touch}`;
+    }
+    if (tool.modes) {
+      const sub = tool.modes.map(mode => `- **${mode.title}:** ${mode.body}`).join("\n");
+      return `### ${tool.title}\n\n${sub}`;
+    }
+    return `### ${tool.title}\n\n${tool.body}`;
+  }).join("\n\n");
+
+  const workflowList = copy.workflowSteps
+    .map((step, index) => `${index + 1}. **${step.title}:** ${step.body}`)
+    .join("\n");
+
+  const plansList = copy.plans.map(plan => {
+    const items = plan.features.map(f => `  - ${f}`).join("\n");
+    return `- **${plan.name}** — ${plan.limit} (${copy.planScope})\n${items}`;
+  }).join("\n");
+
+  const faqList = sections.map(({ heading, answer }) => `### ${heading}\n\n${answer}`).join("\n\n");
+  const recentReleases = appReleases.map(({ version, title, notes }) =>
+    `### ${version} · ${title}\n\n${notes.map(note => `- ${note}`).join("\n")}`
+  ).join("\n\n");
+  const demoteHeadings = text => text.replace(/^(#{1,5}) /gm, "#$1 ");
+
+  return `# PixelsMeasure — Full Reference
+
+> ${summary}
+
+- Website: ${homeURL}
+- App Store: ${storeURL}
+- Current version: ${latestRelease.version}
+- Supported platforms: ${systems.join(", ")}
+- Pricing: ${download}
+- Repository / Issue tracker: ${repositoryURL}
+- Support email: ${supportEmail}
+
+## Measurement Tools
+
+${toolsList}
+
+## Mac Live Screen Measurement
+
+${copy.live.body} ${copy.live.permission}
+
+## Workflow
+
+${workflowList}
+
+${copy.workflowExtra[0]}\`.pixelsmeasure\`${copy.workflowExtra[1]}
+
+## Free vs Pro
+
+Starting in version 5.2.1, all measurement tools — including Probe, Cross, Object (Bounding Box and Shape), Line, Angle, and snapping guides — are included in Free. Probe and Cross remain available without limit even after reaching the saved-measurement cap.
+
+${plansList}
+
+## Frequently Asked Questions (Product Guide)
+
+${faqList}
+
+## Recent Changelog
+
+${recentReleases}
+
+Full version history: ${changelogURL}index.md
+
+---
+
+${demoteHeadings(policyMarkdown(policies[0]).trim())}
+
+---
+
+${demoteHeadings(policyMarkdown(policies[1]).trim())}
+`;
+}
+
+function sitemapXML() {
+  const alternateTags = languages.map(({ tag, url }) =>
+    `    <xhtml:link rel="alternate" hreflang="${tag}" href="${url}"/>`
+  ).concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${homeURL}"/>`).join("\n");
+
+  const localizedEntries = languages.map(({ url }) =>
+    `  <url>\n    <loc>${url}</loc>\n${alternateTags}\n  </url>`
+  );
+  const staticURLs = [guideURL, changelogURL, ...policies.map(({ path }) => homeURL + path)];
+  const staticEntries = staticURLs.map(url => `  <url>\n    <loc>${url}</loc>\n  </url>`);
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${[...localizedEntries, ...staticEntries].join("\n")}
+</urlset>
+`;
+}
+
+function robotsTxt() {
+  const allowedBots = [
+    "*",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Applebot-Extended",
+    "Google-Extended"
+  ];
+  return allowedBots.map(bot => `User-agent: ${bot}\nAllow: /`).join("\n\n") + `\n\nSitemap: ${origin}/sitemap.xml\n`;
+}
+
+function discoveryAssets(base) {
+  const policyPages = policies.map(policy => [policy.path + "index.html", policyHTML(policy, base)]);
+  const policyMarkdowns = policies.map(policy => [policy.path + "index.md", policyMarkdown(policy)]);
+  return {
+    "robots.txt": robotsTxt(),
+    "sitemap.xml": sitemapXML(),
+    "llms.txt": llmsTxt(),
+    "llms-full.txt": llmsFullTxt(),
     [guidePath + "index.html"]: guideHTML(base),
     [guidePath + "index.md"]: guideMarkdown(),
     [changelogPath + "index.html"]: changelogHTML(base),
+    [changelogPath + "index.md"]: changelogMarkdown(),
     ...Object.fromEntries(policyPages),
+    ...Object.fromEntries(policyMarkdowns),
     "Privacy.html": policyPages[0][1]
   };
 }
@@ -283,21 +608,60 @@ function homepageDiscovery(locale) {
   const canonical = homeURL + localePath(locale);
   const features = english ? software.featureList : [];
   const description = english ? summary : `${copy.intro} ${copy.platformNote}`;
+  const currentLang = languages.find(language => language.tag === locale) || languages[0];
+  const pageTitle = english ? title : `PixelsMeasure — ${copy.pageTitle}`;
+  const localizedImageAlt = (copy.workflowSteps && copy.workflowSteps[2] && copy.workflowSteps[2].alt) || imageAlt;
   return {
-    locale, copy, tools, creative, canonical, languages, guidePath, changelogPath, storeURL, image, homeURL,
-    title: english ? title : `PixelsMeasure — ${copy.pageTitle}`,
+    locale,
+    ogLocale: currentLang.ogLocale,
+    copy,
+    tools,
+    creative,
+    canonical,
+    languages,
+    guidePath,
+    changelogPath,
+    storeAppID,
+    storeURL,
+    repositoryURL,
+    authorURL,
+    supportEmail,
+    image,
+    imageWidth,
+    imageHeight,
+    imageAlt: localizedImageAlt,
+    homeURL,
+    title: pageTitle,
     summary: description,
     download: english ? download : copy.freeNote,
     features,
-    jsonLD: JSON.stringify({
-      ...software,
-      inLanguage: locale,
-      description,
-      featureList: [
-        ...(english ? features : [copy.live.title]),
-        ...tools.map(tool => tool.title)
+    jsonLD: serializeJSONLD({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          ...software,
+          inLanguage: locale,
+          description,
+          offers: {
+            ...software.offers,
+            description: english ? download : copy.freeNote
+          },
+          featureList: [
+            ...(english ? features : [copy.live.title]),
+            ...tools.map(tool => tool.title)
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": canonical + "#webpage",
+          url: canonical,
+          name: pageTitle,
+          description,
+          inLanguage: locale,
+          mainEntity: { "@id": homeURL + "#pixelsmeasure" }
+        }
       ]
-    }).replace(/</g, "\\u003c")
+    })
   };
 }
 
