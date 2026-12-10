@@ -81,7 +81,7 @@ const sections = [
   {
     id: "lines-angles-and-shapes",
     heading: "How do I measure a diagonal, an angle, or an object’s shape?",
-    answer: "In a document, choose Line and place two endpoints to measure length and inclination, or choose Angle and place three points to measure between two edges. Draw a selection around an object using Object. Choose Bounding Box to measure the width and height of its visible bounds, or Shape to measure corner radii, circle diameters, and polygon side lengths and interior angles. The included Object Measurement Examples show how to use Shape."
+    answer: "In a document, choose Line and drag or place two endpoints to measure its length. Check the inclination in the inspector. With Angle, place a point on the first edge, then the vertex and a point on the second edge. Draw a selection around an object using Object. Choose Bounding Box to measure the width and height of its visible bounds, or Shape to measure corner radii, circle diameters, and polygon side lengths and interior angles. The included Object Measurement Examples show how to use Shape."
   },
   {
     id: "export",

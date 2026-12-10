@@ -13,7 +13,7 @@ export default {
   proLink: "無料版とProを比較", tryProbe: "プローブで間隔を測ってみる",
   spacingAlt: "ミント、ピンク、ピーチの色見本。最初の2枚の間隔は18ピクセルです。",
   tools: "細かなずれまで見つかる", toolsIntro: "目視では気づきにくい位置のずれや、コントラストの低い境界を確認できます。",
-  tolerance: "許容値", probeHint: "ポインタを動かすと測定できます", probeTouchHint: "色見本やすき間をタップして測定",
+  tolerance: "許容値", probeHint: "ポインタを動かすと測定できます", probeTouchHint: "タッチしたままドラッグして測定",
   pauseMotion: "デモを一時停止", resumeMotion: "デモを再生",
   measurements: measurements([
     ["オブジェクト検出", "アイコンや要素を囲むと、見えている範囲の寸法を測定できます。", "角丸の長方形を、角が直角の赤い枠で囲んでいます。"],

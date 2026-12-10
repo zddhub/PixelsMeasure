@@ -13,7 +13,7 @@ export default {
   proLink: "Compara la versión gratis con Pro", tryProbe: "Prueba la sonda",
   spacingAlt: "Tres muestras de color: verde menta, rosa y durazno. Entre las dos primeras hay 18 píxeles.",
   tools: "Encuentra hasta el menor desfase", toolsIntro: "Revisa si todo está alineado y localiza bordes que apenas se distinguen a simple vista.",
-  tolerance: "Tolerancia", probeHint: "Mueve el puntero para medir", probeTouchHint: "Toca una muestra o un espacio para medirlo",
+  tolerance: "Tolerancia", probeHint: "Mueve el puntero para medir", probeTouchHint: "Toca y arrastra para medir",
   pauseMotion: "Pausar demostraciones", resumeMotion: "Reanudar demostraciones",
   measurements: measurements([
     ["Detección de objetos", "Dibuja un recuadro alrededor de un ícono o elemento para medir el área que ocupa a simple vista.", "Un marco rojo con esquinas rectas encierra el rectángulo redondeado."],

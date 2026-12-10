@@ -13,7 +13,7 @@ export default {
   proLink: "Comparer les versions gratuite et Pro", tryProbe: "Essayez la sonde",
   spacingAlt: "Trois cartes, vert menthe, rose et pêche. Les deux premières sont espacées de 18 pixels.",
   tools: "Le souci du détail", toolsIntro: "Vérifiez les alignements et retrouvez les bords et séparations que l’œil distingue à peine.",
-  tolerance: "Tolérance", probeHint: "Déplacez le pointeur pour mesurer", probeTouchHint: "Touchez une carte ou un espace pour le mesurer",
+  tolerance: "Tolérance", probeHint: "Déplacez le pointeur pour mesurer", probeTouchHint: "Touchez et faites glisser pour mesurer",
   pauseMotion: "Mettre les démos en pause", resumeMotion: "Relancer les démos",
   measurements: measurements([
     ["Détection d’objets", "Tracez un cadre autour d’une icône ou d’un élément pour en mesurer les contours visibles.", "Un cadre rouge à angles droits entoure le rectangle arrondi."],

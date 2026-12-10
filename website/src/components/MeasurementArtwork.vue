@@ -10,15 +10,15 @@
         <rect :width="swatch.width" :height="swatch.height" :rx="swatch.radius" :fill="swatch.color"/>
       </g>
       <g v-if="!probePoint">
-        <path class="pm-red-line" :d="gapMarker.path" fill="none"/>
+        <path class="pm-red-line" :d="gapPath" fill="none"/>
         <g class="pm-red-tag" :transform="gapLabelTransform">
-          <rect width="46" height="20" rx="10"/>
-          <text x="23" y="10">{{ gapMarker.width }} px</text>
+          <rect width="44" height="20" rx="10"/>
+          <text x="22" y="10">{{ gapLabel }}</text>
         </g>
       </g>
       <g v-if="liveReading" class="pm-active-probe" aria-hidden="true">
         <path class="pm-red-line" :d="liveReading.lines" fill="none"/>
-        <g v-if="liveReading.label" class="pm-red-tag" :transform="liveReading.labelTransform">
+        <g class="pm-red-tag" :transform="liveReading.labelTransform">
           <rect :width="liveReading.labelWidth" height="20" rx="10"/>
           <text :x="liveReading.labelWidth / 2" y="10">{{ liveReading.label }}</text>
         </g>
@@ -34,13 +34,14 @@
 
     <g v-else-if="isObjectExample">
       <rect v-bind="objectBounds" :rx="objectRadius" fill="#b9ebd6"/>
-      <rect class="pm-object-selection" x="224" y="56" width="192" height="128"
-        fill="none" stroke="var(--pm-probe-color)" stroke-opacity=".55" stroke-dasharray="3 3"/>
+      <rect class="pm-object-selection pm-red-line" x="224" y="56" width="192" height="128"
+        fill="var(--pm-probe-color)" fill-opacity=".063" stroke-dasharray="4.5 4.5"/>
+      <image class="pm-object-pointer" :href="cursorImage" x="213" y="45" width="24" height="24"/>
       <g class="pm-object-result">
         <rect v-bind="objectBounds" :rx="mode === 'shape' ? objectRadius : 0"
           :fill="mode === 'object' ? 'var(--pm-probe-color)' : 'none'" fill-opacity=".2"
           stroke="var(--pm-probe-color)" stroke-width="1.5"/>
-        <g class="pm-red-tag pm-document-tag" transform="translate(320 120)">
+        <g class="pm-red-tag" transform="translate(320 120)">
           <rect :x="-objectLabelWidth / 2" y="-10" :width="objectLabelWidth" height="20" rx="10"/>
           <text>{{ readout }}</text>
         </g>
@@ -56,38 +57,43 @@
         <rect x="232" y="72" width="88" height="68"/>
       </g>
       <rect x="80" y="72" width="88" height="68" class="pm-spacing-target" stroke-dasharray="4.5 4.5"/>
-      <path class="pm-spacing-handles" d="M77 69h6v6h-6z M165 69h6v6h-6z M77 137h6v6h-6z M165 137h6v6h-6z"/>
+      <path class="pm-spacing-handles" d="M76.5 68.5h7v7h-7z M164.5 68.5h7v7h-7z M76.5 136.5h7v7h-7z M164.5 136.5h7v7h-7z"/>
       <g class="pm-spacing-layer-gap">
-        <rect x="232" y="72" width="88" height="68" class="pm-spacing-target"/>
-        <path class="pm-spacing-line" d="M168 106H232M168 100v12M232 100v12"/>
-        <g class="pm-red-tag pm-document-tag" transform="translate(200 80)">
-          <rect x="-24" y="-10" width="48" height="20" rx="10"/>
+        <path class="pm-red-line" :d="layerGap" fill="none"/>
+        <g class="pm-red-tag" transform="translate(200 79)">
+          <rect x="-22" y="-10" width="44" height="20" rx="10"/>
           <text>64 px</text>
         </g>
       </g>
       <g class="pm-spacing-edge-gap">
-        <path class="pm-spacing-line" d="M24 106H80M24 100v12M80 100v12"/>
-        <g class="pm-red-tag pm-document-tag" transform="translate(52 80)">
-          <rect x="-24" y="-10" width="48" height="20" rx="10"/>
+        <path class="pm-red-line" :d="edgeGap" fill="none"/>
+        <g class="pm-red-tag" transform="translate(52 79)">
+          <rect x="-22" y="-10" width="44" height="20" rx="10"/>
           <text>56 px</text>
         </g>
       </g>
-      <path class="pm-spacing-pointer" d="M0 0l1 15 4-4 3 6 3-1.5-3-6 6-.5z"
-        fill="#172b4d" stroke="#fff" stroke-linejoin="round"/>
+      <g class="pm-spacing-pointer">
+        <g class="pm-spacing-mouse">
+          <path d="M0 0l1 15 4-4 3 6 3-1.5-3-6 6-.5z" fill="#172b4d" stroke="#fff" stroke-linejoin="round"/>
+          <text class="pm-spacing-option" x="17" y="18">⌥</text>
+        </g>
+        <circle class="pm-spacing-touch" r="12" fill="#fff" fill-opacity=".6" stroke="#172b4d" stroke-opacity=".65"/>
+      </g>
     </g>
 
     <g v-else-if="mode === 'line'">
       <rect x="174" y="22" width="292" height="192" rx="16" class="pm-demo-interface"/>
       <path d="M218 52v138M418 52v138M194 172h252M194 92h252" class="pm-demo-gridline"/>
       <path d="M218 172L418 92V172Z" fill="#b9ebd6" stroke="#538a73" stroke-width="1.25"/>
-      <path class="pm-red-line pm-diagonal" d="M218 172L418 92" pathLength="1"/>
-      <circle class="pm-measure-point pm-first-point" cx="218" cy="172" r="4.5"/>
-      <g class="pm-geometry-result">
-        <circle class="pm-measure-point" cx="418" cy="92" r="4.5"/>
-        <g class="pm-red-tag" transform="translate(253 120)">
-          <rect width="130" height="24" rx="12"/>
-          <text x="65" y="12">{{ readout }}</text>
-        </g>
+      <line v-if="lineDrawing.progress" class="pm-red-line" x1="218" y1="172" :x2="lineDrawing.x" :y2="lineDrawing.y"/>
+      <template v-if="lineDrawing.aiming">
+        <circle v-if="demoTime >= 300" class="pm-measure-point" cx="218" cy="172" r="3.5"/>
+        <circle v-if="demoTime < 300 || lineDrawing.progress" class="pm-aim-point"
+          :cx="lineDrawing.x" :cy="lineDrawing.y" r="6.25"/>
+      </template>
+      <g v-if="lineDrawing.progress >= .6" class="pm-red-tag" :transform="lineDrawing.labelTransform">
+        <rect x="-25" y="-10" width="50" height="20" rx="10"/>
+        <text>{{ lineDrawing.label }}</text>
       </g>
     </g>
 
@@ -95,17 +101,17 @@
       <rect x="174" y="22" width="292" height="192" rx="16" class="pm-demo-interface"/>
       <path d="M252 44v146M200 158h244" class="pm-demo-gridline"/>
       <path d="M420 158H252L304 68Z" fill="#c6d2ff" stroke="#6f83b5" stroke-width="1.25"/>
-      <circle class="pm-measure-point pm-first-point" cx="420" cy="158" r="4.5"/>
-      <g class="pm-angle-vertex">
-        <path class="pm-red-line" d="M420 158H252"/>
-        <circle class="pm-measure-point" cx="252" cy="158" r="4.5"/>
-      </g>
-      <g class="pm-geometry-result">
-        <path class="pm-red-line" d="M252 158L304 68M278 158A26 26 0 0 0 265 135.5" fill="none"/>
-        <circle class="pm-measure-point" cx="304" cy="68" r="4.5"/>
-        <g class="pm-red-tag" transform="translate(264 170)">
-          <rect width="44" height="24" rx="12"/>
-          <text x="22" y="12">{{ readout }}</text>
+      <circle class="pm-aim-point pm-angle-aim-first" cx="420" cy="158" r="6.25"/>
+      <circle class="pm-measure-point pm-angle-first" cx="420" cy="158" r="3.5"/>
+      <circle class="pm-aim-point pm-angle-aim-vertex" cx="252" cy="158" r="6.25"/>
+      <circle class="pm-measure-point pm-angle-vertex" cx="252" cy="158" r="3.5"/>
+      <circle class="pm-aim-point pm-angle-aim-last" cx="304" cy="68" r="6.25"/>
+      <path class="pm-red-line pm-angle-first-leg" d="M420 158H252"/>
+      <g class="pm-angle-result">
+        <path class="pm-red-line" d="M252 158L304 68M270 158A18 18 0 0 0 261 142.4" fill="none"/>
+        <g class="pm-red-tag" transform="translate(261.75 167.75)">
+          <rect width="36" height="20" rx="10"/>
+          <text x="18" y="10">{{ readout }}</text>
         </g>
       </g>
     </g>
@@ -125,15 +131,13 @@
         <rect y="135" width="213" height="35" rx="6" class="pm-demo-subcard"/>
         <text x="10" y="157" class="pm-canvas-meta">The weekend itinerary</text>
       </g>
-      <path d="M212 8v215" class="pm-blue-line pm-guide-left" fill="none"/>
-      <path d="M428 8v215" class="pm-blue-line pm-guide-right" fill="none"/>
-      <g class="pm-guide-readout">
-        <g class="pm-blue-tag" transform="translate(288 206)">
-          <g class="pm-tool-readout">
-            <rect width="64" height="23" rx="11.5"/>
-            <text x="32" y="11.5">216 px</text>
-          </g>
-        </g>
+      <path :d="'M' + guideLeft + ' 15v200'" class="pm-blue-line" fill="none"/>
+      <path v-if="guideRight" :d="'M' + guideRight + ' 15v200'" class="pm-blue-line" fill="none"/>
+      <path v-if="guideCursor" :transform="'translate(' + guideCursor + ' 86)'"
+        d="M0 0l1 15 4-4 3 6 3-1.5-3-6 6-.5z" fill="#172b4d" stroke="#fff" stroke-linejoin="round"/>
+      <g v-if="guideRight" class="pm-blue-tag" :transform="'translate(' + (guideLeft + guideRight) / 2 + ' 187)'">
+        <rect x="-26" y="-10" width="52" height="20" rx="4"/>
+        <text>{{ Math.round(guideRight - guideLeft) }} px</text>
       </g>
     </g>
 
@@ -149,16 +153,12 @@
         <text x="32" :y="index === 1 ? 30 : 25" class="pm-canvas-meta">{{ option.name }}</text>
         <path d="M15 43h61" class="pm-demo-bar" stroke-width="4" stroke-linecap="round"/>
       </g>
-      <path class="pm-red-line pm-cross-x" d="M208 10v220"/>
-      <path d="M162 85h316" class="pm-red-line pm-cross-y"/>
-      <g class="pm-cross-readout">
-        <g class="pm-red-tag" transform="translate(220 91)">
-          <g class="pm-tool-readout">
-            <rect width="94" height="23" rx="11.5"/>
-            <text x="47" y="11.5">296, 136 px</text>
-          </g>
-        </g>
+      <path class="pm-red-line" :d="'M' + crossPoint.x + ' 15v210M171 ' + crossPoint.y + 'h298'"/>
+      <g class="pm-red-tag" :transform="'translate(' + (crossPoint.x + 9.75) + ' ' + (crossPoint.y + 9.75) + ')'">
+        <rect width="76" height="20" rx="10"/>
+        <text x="38" y="10">{{ crossReadout }}</text>
       </g>
+      <image :href="cursorImage" :x="crossPoint.x - 11" :y="crossPoint.y - 11" width="24" height="24"/>
     </g>
 
     <g v-else>
@@ -172,12 +172,10 @@
       <rect x="288" y="94" width="135" height="25" rx="6" class="pm-demo-subcard"/>
       <text x="296" y="111" class="pm-canvas-meta">PNG</text>
       <g class="pm-tolerance-low">
-        <path class="pm-red-line" d="M272 144H440m-168-6v12m168-12v12"/>
-        <g class="pm-red-tag" transform="translate(325 151)">
-          <g class="pm-tool-readout">
-            <rect width="62" height="22" rx="11"/>
-            <text x="31" y="11">336 px</text>
-          </g>
+        <path class="pm-red-line pm-probe-line" :d="toleranceLow"/>
+        <g class="pm-red-tag" transform="translate(356 144)">
+          <rect x="-26" y="-10" width="52" height="20" rx="10"/>
+          <text>336 px</text>
         </g>
         <g transform="translate(200 207)">
           <rect width="128" height="22" rx="11" class="pm-demo-pill-low"/>
@@ -186,12 +184,10 @@
         </g>
       </g>
       <g class="pm-tolerance-high">
-        <path class="pm-red-line" d="M200 144H440m-240-6v12m240-12v12"/>
-        <g class="pm-red-tag" transform="translate(289 151)">
-          <g class="pm-tool-readout">
-            <rect width="62" height="22" rx="11"/>
-            <text x="31" y="11">480 px</text>
-          </g>
+        <path class="pm-red-line pm-probe-line" :d="toleranceHigh"/>
+        <g class="pm-red-tag" transform="translate(320 144)">
+          <rect x="-26" y="-10" width="52" height="20" rx="10"/>
+          <text>480 px</text>
         </g>
         <g transform="translate(200 207)">
           <rect width="134" height="22" rx="11" class="pm-demo-pill-high"/>
@@ -199,12 +195,13 @@
           <text x="24" y="15" class="pm-canvas-meta pm-tolerance-badge-text">{{ toleranceLabel }}: 32</text>
         </g>
       </g>
+      <image :href="cursorImage" x="281" y="133" width="24" height="24"/>
     </g>
   </svg>
 </template>
 
 <script>
-import { probeAt, roundedBoundsAt, visibleProbe } from "../measurement-probe";
+import { formatLabel, measureTextEdges, probeAt, probePath, roundedBoundsAt } from "../measurement-probe";
 import { buildTextMask } from "../probe-text-mask";
 import namtsoCoverImage from "../assets/namtso-cover.jpg";
 
@@ -225,10 +222,8 @@ const cards = swatches.map(({ x, y }) => ({ x: x - 6, y: y - 6, width: 174, heig
 const gapLeft = cards[0].x + cards[0].width;
 const gapRight = cards[1].x;
 const gapCenter = (gapLeft + gapRight) / 2;
-const gapMarker = {
-  width: gapRight - gapLeft,
-  path: `M${gapLeft} 100H${gapRight}M${gapLeft} 92v16M${gapRight} 92v16`
-};
+const gapPoint = { x: gapCenter, y: 100 };
+const gapEdges = { left: gapLeft, right: gapRight };
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 const demoStops = [
@@ -246,11 +241,33 @@ const demoStops = [
   { time: 11000, x: gapCenter, y: 100 }
 ];
 const demoDuration = 11800;
+const crossRest = { x: 208, y: 85 };
+const crossStops = [
+  { time: 0, x: 179, y: 30 },
+  { time: 400, x: 179, y: 30 },
+  { time: 1050, x: 208, y: 30 },
+  { time: 1720, ...crossRest },
+  { time: 4000, ...crossRest }
+];
+const motionDurations = { spacing: demoDuration, line: 3800, cross: 4000, guides: 4600 };
+function pointOnPath(stops, time) {
+  const nextIndex = stops.findIndex(stop => stop.time > time);
+  if (nextIndex <= 0) return null;
+
+  const from = stops[nextIndex - 1], to = stops[nextIndex];
+  const progress = (time - from.time) / (to.time - from.time);
+  const eased = (1 - Math.cos(progress * Math.PI)) / 2;
+  return { x: from.x + (to.x - from.x) * eased, y: from.y + (to.y - from.y) * eased };
+}
+function horizontalProbe(left, right, y) {
+  return probePath({ y }, { left, right }, "horizontal");
+}
+
 const objectBounds = { x: 240, y: 72, width: 160, height: 96 };
 const objectRadius = 26;
 const objectSize = `${objectBounds.width} × ${objectBounds.height} px`;
 const geometryReadouts = {
-  line: "215 px · ↗ 21.8°",
+  line: "215 px",
   angle: "60°",
   object: objectSize,
   shape: `${objectSize} · R ${objectRadius} px`
@@ -274,10 +291,13 @@ export default {
     labelObstacles: [],
     textMask: null,
     footerDivider: null,
-    swatchTextBounds: [],
     cursorImage: process.env.BASE_URL + "img/v5/probe-crosshair.png",
     swatches,
-    gapMarker,
+    gapLabel: formatLabel(gapEdges, "horizontal"),
+    layerGap: horizontalProbe(168, 232, 106),
+    edgeGap: horizontalProbe(24, 80, 106),
+    toleranceLow: horizontalProbe(272, 440, 144),
+    toleranceHigh: horizontalProbe(200, 440, 144),
     objectBounds,
     objectRadius,
     namtsoCoverImage,
@@ -321,43 +341,55 @@ export default {
     swatchHexBaseline() {
       return this.swatchHexSize > 12 ? 141 : 136;
     },
-    swatchLabelBand() {
-      const labels = this.swatchTextBounds;
-      return {
-        top: Math.min(140, ...labels.map(bounds => bounds.y)),
-        bottom: Math.max(170, ...labels.map(bounds => bounds.y + bounds.height))
-      };
+    gapPath() {
+      return probePath(gapPoint, gapEdges, "horizontal", 8 * this.labelScale);
     },
     gapLabelTransform() {
-      return `translate(${gapCenter - 23 * this.labelScale} ${91 - 20 * this.labelScale}) scale(${this.labelScale})`;
+      return `translate(${gapCenter - 22 * this.labelScale} ${gapPoint.y - 37 * this.labelScale}) scale(${this.labelScale})`;
     },
-    autoplaySpacing() {
-      return this.mode === "spacing" && this.running && !this.paused && !this.pointer && !this.reduceMotion;
+    autoplayMeasurement() {
+      return Boolean(motionDurations[this.mode]) && this.running && !this.paused && !this.pointer && !this.reduceMotion;
     },
     probePoint() {
-      if (this.pointer) return this.pointer;
-      if (!this.autoplaySpacing || this.demoTime < demoStops[0].time) return null;
-
-      const nextIndex = demoStops.findIndex(stop => stop.time > this.demoTime);
-      if (nextIndex < 0) return null;
-      const from = demoStops[nextIndex - 1];
-      const to = demoStops[nextIndex];
-      const progress = (this.demoTime - from.time) / (to.time - from.time);
-      const eased = (1 - Math.cos(progress * Math.PI)) / 2;
+      return this.pointer || (this.autoplayMeasurement ? pointOnPath(demoStops, this.demoTime) : null);
+    },
+    crossPoint() {
+      return (this.autoplayMeasurement && pointOnPath(crossStops, this.demoTime)) || crossRest;
+    },
+    crossReadout() {
+      const { x, y } = this.crossPoint;
+      return `(${Math.round(x - 171)}, ${Math.round(y - 15)}) px`;
+    },
+    lineDrawing() {
+      const progress = this.autoplayMeasurement ? clamp((this.demoTime - 530) / 1020, 0, 1) : 1;
+      const dx = 200 * progress, dy = -80 * progress;
       return {
-        x: from.x + (to.x - from.x) * eased,
-        y: from.y + (to.y - from.y) * eased
+        progress, x: 218 + dx, y: 172 + dy,
+        aiming: progress < 1,
+        label: `${Math.round(Math.hypot(dx, dy))} px`,
+        labelTransform: `translate(${218 + dx / 2} ${172 + dy / 2})`
       };
+    },
+    guideLeft() {
+      if (!this.autoplayMeasurement) return 212;
+      const x = 172 + clamp((this.demoTime - 150) / 930, 0, 1) * 40;
+      return x >= 208 ? 212 : x;
+    },
+    guideRight() {
+      if (!this.autoplayMeasurement) return 428;
+      if (this.demoTime < 1250) return null;
+      const x = 360 + clamp((this.demoTime - 1250) / 930, 0, 1) * 68;
+      return x >= 424 ? 428 : x;
+    },
+    guideCursor() {
+      if (!this.autoplayMeasurement || this.demoTime > 2230) return null;
+      return this.guideRight || this.guideLeft;
     },
     liveReading() {
       const point = this.probePoint;
       if (!point) return null;
 
       const { x, y } = point;
-      const inGap = y >= cards[0].y && y <= cards[0].y + cards[0].height
-        && cards.slice(0, -1).some((card, index) => x > card.x + card.width && x < cards[index + 1].x);
-      const inBottomSpace = !this.pointer && y > cards[0].y + cards[0].height && y < canvas.height;
-      const axis = inGap ? "horizontal" : inBottomSpace ? "vertical" : "both";
       const cardIndex = cards.findIndex(card => roundedBoundsAt(point, card));
       let edges;
       if (cardIndex < 0) {
@@ -368,37 +400,28 @@ export default {
       }
       if (!edges) return null;
 
-      const { lines, label } = visibleProbe(point, edges, axis, this.textMask);
-      if (!label) return { lines };
-
-      const { left, right } = edges;
-      const effectiveScale = Math.min(this.labelScale, 1.35);
-      const labelWidth = label.length * 7 + 14;
-      const width = labelWidth * effectiveScale;
-      const height = 20 * effectiveScale;
-      const minMargin = 4;
-      const labelX = inGap ? (left + right - width) / 2
-        : x + width + 16 > canvas.width ? x - width - 16 : x + 16;
-      const above = y - height - (inGap ? 9 : 12);
-      const below = y + 12;
-      // Keep the capsule away from the names and hex codes under the swatches.
-      const { top: labelsTop, bottom: labelsBottom } = this.swatchLabelBand;
-      const clearsNames = origin => origin + height <= labelsTop || origin >= labelsBottom;
-      const minY = this.spacingBounds.y + minMargin;
-      const maxY = this.spacingBounds.y + this.spacingBounds.height - minMargin;
-      const fits = origin => origin >= minY && origin + height <= maxY;
-      const leftEdge = clamp(labelX, minMargin, canvas.width - width - minMargin);
-      const clearsLabels = origin => this.labelObstacles.every(bounds =>
-        leftEdge + width <= bounds.x || leftEdge >= bounds.x + bounds.width
-        || origin + height <= bounds.y || origin >= bounds.y + bounds.height
-      );
-      const preferred = inGap ? [above, below] : [below, above];
-      const labelY = preferred.find(origin => fits(origin) && clearsNames(origin) && clearsLabels(origin));
-      const topEdge = labelY === undefined ? labelsTop - height : labelY;
+      edges = measureTextEdges(point, edges, this.textMask);
+      const label = formatLabel(edges, "both");
+      const textWidth = this.labelContext ? this.labelContext.measureText(label).width : label.length * 7;
+      const labelWidth = Math.ceil(textWidth) + 14;
+      const scale = this.labelScale;
+      const width = labelWidth * scale;
+      const height = 20 * scale;
+      const clearance = 9.75 * scale;
+      const { x: minX, y: minY, width: panelWidth, height: panelHeight } = this.panelBounds;
+      const maxX = minX + panelWidth - width;
+      const maxY = minY + panelHeight - height;
+      const right = x + clearance, left = x - clearance - width;
+      const below = y + clearance, above = y - clearance - height;
+      const candidates = [[right, below], [left, below], [right, above], [left, above]];
+      const position = candidates.find(([cx, cy]) => cx >= minX && cx <= maxX && cy >= minY && cy <= maxY
+        && this.labelObstacles.every(bounds => cx + width <= bounds.x || cx >= bounds.x + bounds.width
+          || cy + height <= bounds.y || cy >= bounds.y + bounds.height));
+      const [labelX, labelY] = position || [clamp(right, minX, maxX), clamp(below, minY, maxY)];
 
       return {
-        lines,
-        labelTransform: `translate(${leftEdge} ${topEdge}) scale(${effectiveScale})`,
+        lines: probePath(point, edges, "both", 8 * scale),
+        labelTransform: `translate(${labelX} ${labelY}) scale(${scale})`,
         labelWidth,
         label
       };
@@ -411,7 +434,7 @@ export default {
     paused() {
       if (this.spacingPanel) this.$nextTick(this.updateLabelObstacles);
     },
-    autoplaySpacing(playing) {
+    autoplayMeasurement(playing) {
       cancelAnimationFrame(this.spacingFrame);
       this.demoTime = 0;
       if (!playing) return;
@@ -419,21 +442,13 @@ export default {
       let start;
       const animate = timestamp => {
         if (start === undefined) start = timestamp;
-        this.demoTime = (timestamp - start) % demoDuration;
+        this.demoTime = (timestamp - start) % motionDurations[this.mode];
         this.spacingFrame = requestAnimationFrame(animate);
       };
       this.spacingFrame = requestAnimationFrame(animate);
     }
   },
   methods: {
-    updateTextBounds() {
-      this.swatchTextBounds = this.$refs.swatchLabels.flatMap((label, index) =>
-        Array.from(label.querySelectorAll("text"), text => {
-          const { y, height } = text.getBBox();
-          return { y: this.swatches[index].y + y, height };
-        })
-      );
-    },
     updateSpacingLayout() {
       const { left, top, width, height } = this.$el.getBoundingClientRect();
       if (width <= 0) return;
@@ -455,7 +470,6 @@ export default {
       };
       this.$nextTick(() => {
         if (!this.$el.isConnected) return;
-        this.updateTextBounds();
         this.updateLabelObstacles();
       });
     },
@@ -479,21 +493,32 @@ export default {
       this.footerDivider = dividerHeight > 0
         ? { x: 0, y: canvas.height, width: canvas.width, height: dividerHeight * this.labelScale }
         : null;
-      this.labelObstacles = this.footerDivider ? [...textAndControls, this.footerDivider] : textAndControls;
       const svgLabels = this.$refs.swatchLabels.map((group, index) => ({ ...this.swatches[index], group }));
+      const swatchText = svgLabels.flatMap(({ x, y, group }) => Array.from(group.querySelectorAll("text"), text => {
+        const box = text.getBBox();
+        return { x: x + box.x, y: y + box.y, width: box.width, height: box.height };
+      }));
+      this.labelObstacles = [...textAndControls, ...swatchText];
+      if (this.footerDivider) this.labelObstacles.push(this.footerDivider);
       this.textMask = buildTextMask(svgLabels, nodes, this.spacingBounds, inverse, this.labelScale);
-    },
-    clearProbe() {
-      this.pointer = null;
     },
     updateMotionPreference(event) {
       this.reduceMotion = event.matches;
     },
     moveProbe(event) {
-      if (event.pointerType === "mouse") this.updateProbe(event);
+      if (event.pointerType === "mouse" || event.pointerId === this.probeContact) this.updateProbe(event);
     },
-    tapProbe(event) {
-      if (event.pointerType !== "mouse") this.updateProbe(event);
+    beginProbeContact(event) {
+      if (event.pointerType === "mouse" || !event.isPrimary || event.target !== this.spacingStage) return;
+      this.probeContact = event.pointerId;
+      this.spacingStage.setPointerCapture(event.pointerId);
+      this.updateProbe(event);
+    },
+    endProbeContact(event) {
+      if (event.pointerId !== this.probeContact) return;
+      if (event.type === "pointerup") this.updateProbe(event);
+      else this.pointer = null;
+      this.probeContact = null;
     },
     leaveProbe(event) {
       if (event.pointerType === "mouse") this.pointer = null;
@@ -515,12 +540,16 @@ export default {
     if (this.mode === "spacing") {
       this.spacingPanel = this.$el.parentElement;
       this.spacingStage = this.spacingPanel.querySelector(".pm-probe-stage");
+      this.labelContext = document.createElement("canvas").getContext("2d");
+      if (this.labelContext) this.labelContext.font = '12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
       this.pointerHandlers = {
         pointerenter: this.moveProbe,
         pointermove: this.moveProbe,
-        pointerup: this.tapProbe,
+        pointerdown: this.beginProbeContact,
+        pointerup: this.endProbeContact,
         pointerleave: this.leaveProbe,
-        pointercancel: this.clearProbe
+        pointercancel: this.endProbeContact,
+        lostpointercapture: this.endProbeContact
       };
       Object.entries(this.pointerHandlers).forEach(([event, handler]) => this.spacingPanel.addEventListener(event, handler));
       this.updateSpacingLayout();
@@ -534,6 +563,8 @@ export default {
         this.labelObserver.observe(this.spacingPanel);
         this.labelObserver.observe(this.spacingStage);
       }
+    }
+    if (motionDurations[this.mode]) {
       this.motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
       this.updateMotionPreference(this.motionPreference);
       this.motionPreference.addEventListener("change", this.updateMotionPreference);

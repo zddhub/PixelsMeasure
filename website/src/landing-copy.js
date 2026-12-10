@@ -36,7 +36,7 @@ export const landingCopy = {
     toolsIntro: "Inspect the edges, alignment, and low-contrast details that are easy to miss by eye.",
     tolerance: "Tolerance",
     probeHint: "Move the pointer to measure",
-    probeTouchHint: "Tap a swatch or gap to measure",
+    probeTouchHint: "Touch and drag to measure",
     pauseMotion: "Pause demos",
     resumeMotion: "Play demos",
     measurements: [
@@ -115,7 +115,7 @@ export const landingCopy = {
     toolsIntro: "找出肉眼不易察觉的边界、对齐偏差和低对比度细节。",
     tolerance: "容差",
     probeHint: "移动指针即可测量",
-    probeTouchHint: "轻点色块或间隙即可测量",
+    probeTouchHint: "按住并拖动即可测量",
     pauseMotion: "暂停演示",
     resumeMotion: "播放演示",
     measurements: [

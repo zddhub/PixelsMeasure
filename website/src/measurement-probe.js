@@ -52,56 +52,52 @@ export function formatLabel({left, right, top, bottom}, axis) {
   return `${width} × ${height} px`;
 }
 
-// Look only between the pointer and the geometric endpoint. A blocked ray
-// has a visible end but no measurement tick.
-function clipRay(mask, x, y, end, horizontal) {
-  if (!mask) return {end, blocked: false};
+// Text is part of the image being measured. Stop at the first ink boundary,
+// whether the pointer starts on the background or inside a letter.
+function textEdge(mask, x, y, end, horizontal) {
+  if (!mask) return end;
 
   const {data, width, height, top, scale} = mask;
   const along = horizontal ? x : y - top;
   const across = Math.floor((horizontal ? y - top : x) * scale);
   const limit = horizontal ? width : height;
-  if (across < 0 || across >= (horizontal ? height : width)) return {end, blocked: false};
+  if (across < 0 || across >= (horizontal ? height : width)) return end;
 
   const origin = Math.floor(along * scale);
   const offset = horizontal ? 0 : top;
   const target = (end - offset) * scale;
-  const direction = end >= along + offset ? 1 : -1;
-  const last = direction > 0 ? Math.ceil(target) - 1 : Math.floor(target);
-  for (let index = origin; direction * (last - index) >= 0; index += direction) {
-    if (index < 0 || index >= limit) continue;
+  const direction = target >= along * scale ? 1 : -1;
+  const hasInk = index => {
+    if (index < 0 || index >= limit) return false;
     const pixel = horizontal ? across * width + index : index * width + across;
-    if (data[pixel * 4 + 3] < 64) continue;
-
-    const stop = index === origin ? along + offset : (index + (direction < 0 ? 1 : 0)) / scale + offset;
-    return {end: stop, blocked: true};
+    return data[pixel * 4 + 3] >= 64;
+  };
+  const startsOnInk = hasInk(origin);
+  for (let index = origin + direction; ; index += direction) {
+    const boundary = index + (direction < 0 ? 1 : 0);
+    if (direction * (target - boundary) <= 0) return end;
+    if (hasInk(index) !== startsOnInk) return boundary / scale + offset;
   }
-  return {end, blocked: false};
 }
 
-export function visibleProbe(point, edges, axis, mask) {
+export function measureTextEdges({x, y}, edges, mask) {
+  return {
+    left: textEdge(mask, x, y, edges.left, true),
+    right: textEdge(mask, x, y, edges.right, true),
+    top: textEdge(mask, x, y, edges.top, false),
+    bottom: textEdge(mask, x, y, edges.bottom, false)
+  };
+}
+
+export function probePath(point, {left, right, top, bottom}, axis, tick = 8) {
   const {x, y} = point;
   let lines = "";
-  let horizontal = false;
-  let vertical = false;
 
   if (axis !== "vertical") {
-    const left = clipRay(mask, x, y, edges.left, true);
-    const right = clipRay(mask, x, y, edges.right, true);
-    if (right.end > left.end) lines += `M${left.end} ${y}H${right.end}`;
-    if (!left.blocked) lines += `M${left.end} ${y - 8}v16`;
-    if (!right.blocked) lines += `M${right.end} ${y - 8}v16`;
-    horizontal = !left.blocked && !right.blocked;
+    lines += `M${left} ${y}H${right}M${left} ${y - tick}v${2 * tick}M${right} ${y - tick}v${2 * tick}`;
   }
   if (axis !== "horizontal") {
-    const top = clipRay(mask, x, y, edges.top, false);
-    const bottom = clipRay(mask, x, y, edges.bottom, false);
-    if (bottom.end > top.end) lines += `M${x} ${top.end}V${bottom.end}`;
-    if (!top.blocked) lines += `M${x - 8} ${top.end}h16`;
-    if (!bottom.blocked) lines += `M${x - 8} ${bottom.end}h16`;
-    vertical = !top.blocked && !bottom.blocked;
+    lines += `M${x} ${top}V${bottom}M${x - tick} ${top}h${2 * tick}M${x - tick} ${bottom}h${2 * tick}`;
   }
-
-  const measuredAxis = horizontal && vertical ? "both" : horizontal ? "horizontal" : "vertical";
-  return {lines, label: horizontal || vertical ? formatLabel(edges, measuredAxis) : ""};
+  return lines;
 }

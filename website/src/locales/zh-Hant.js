@@ -13,7 +13,7 @@ export default {
   proLink: "比較免費版與 Pro", tryProbe: "試用間距探針",
   spacingAlt: "薄荷綠、粉紅與蜜桃色樣卡，前兩張相隔 18 像素。",
   tools: "看清每一處細節", toolsIntro: "找出肉眼不容易察覺的邊緣、對齊偏差和低對比細節。",
-  tolerance: "容差", probeHint: "移動指標即可測量", probeTouchHint: "點一下色塊或空隙即可測量",
+  tolerance: "容差", probeHint: "移動指標即可測量", probeTouchHint: "按住並拖曳即可測量",
   pauseMotion: "暫停示範", resumeMotion: "播放示範",
   measurements: measurements([
     ["物件偵測", "框住圖示或其他元素，即可測出可見範圍的尺寸。", "紅色直角外框包住圓角矩形。"],

@@ -1,31 +1,44 @@
 .pm-tolerance-low { opacity: 0; }
-.pm-object-selection, .pm-spacing-pointer { opacity: 0; }
+.pm-object-selection, .pm-object-pointer, .pm-spacing-pointer, .pm-spacing-edge-gap, .pm-spacing-option,
+.pm-spacing-touch, .pm-angle-aim-first, .pm-angle-aim-vertex, .pm-angle-aim-last,
+.pm-angle-first, .pm-angle-vertex { opacity: 0; }
 .pm-object-selection { transform-box: fill-box; transform-origin: top left; }
 .pm-demo-live { cursor: none; }
-.pm-measure-point { fill: var(--pm-probe-color); stroke: #fff; stroke-width: 1.25; }
+.pm-measure-point { fill: var(--pm-probe-color); }
+.pm-aim-point { fill: none; stroke: var(--pm-probe-color); stroke-width: 1.5; }
+.pm-spacing-option { fill: var(--pm-ink); font-size: 15px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pm-demo-running .pm-diagonal { animation: pm-draw-line 3.8s ease-in-out both infinite; stroke-dasharray: 1; }
-  .pm-demo-running .pm-first-point { animation: pm-point-in 3.8s both infinite; }
-  .pm-demo-running .pm-angle-vertex { animation: pm-vertex-in 3.8s both infinite; }
-  .pm-demo-running .pm-geometry-result { animation: pm-object-fit 3.8s both infinite; }
+  .pm-demo-running .pm-angle-aim-first { animation: pm-angle-aim-first 3.8s step-end infinite; }
+  .pm-demo-running .pm-angle-first { animation: pm-angle-first 3.8s step-end infinite; }
+  .pm-demo-running .pm-angle-aim-vertex { animation: pm-angle-aim-vertex 3.8s step-end infinite; }
+  .pm-demo-running .pm-angle-vertex { animation: pm-angle-vertex 3.8s step-end infinite; }
+  .pm-demo-running .pm-angle-first-leg { animation: pm-angle-first-leg 3.8s step-end infinite; }
+  .pm-demo-running .pm-angle-aim-last { animation: pm-angle-aim-last 3.8s step-end infinite; }
+  .pm-demo-running .pm-angle-result { animation: pm-angle-result 3.8s step-end infinite; }
   .pm-demo-running .pm-object-selection { animation: pm-draw-selection 4s ease-in-out both infinite; }
+  .pm-demo-running .pm-object-pointer { animation: pm-object-pointer 4s ease-in-out both infinite; }
   .pm-demo-running .pm-object-result { animation: pm-object-fit 4s both infinite; }
   .pm-demo-running .pm-spacing-layer-gap { animation: pm-preview-layer-gap 6.4s both infinite; }
   .pm-demo-running .pm-spacing-edge-gap { animation: pm-preview-edge-gap 6.4s both infinite; }
   .pm-demo-running .pm-spacing-pointer { animation: pm-preview-pointer 6.4s ease-in-out both infinite; }
-  .pm-demo-running .pm-guide-left { animation: pm-left-snap 4s ease-in-out both infinite; }
-  .pm-demo-running .pm-guide-right { animation: pm-right-snap 4s ease-in-out both infinite; }
-  .pm-demo-running :is(.pm-guide-readout, .pm-cross-readout) { animation: pm-result-in 4s both infinite; }
-  .pm-demo-running .pm-cross-x { animation: pm-cross-x 4s ease-in-out both infinite; }
-  .pm-demo-running .pm-cross-y { animation: pm-cross-y 4s ease-in-out both infinite; }
-  .pm-demo-running .pm-tolerance-low { animation: pm-low-tolerance 3.8s both infinite; }
-  .pm-demo-running .pm-tolerance-high { animation: pm-high-tolerance 3.8s both infinite; }
+  .pm-demo-running .pm-spacing-option { animation: pm-preview-modifier 6.4s step-end infinite; }
+  .pm-demo-running .pm-tolerance-low { animation: pm-low-tolerance 3.8s step-end infinite; }
+  .pm-demo-running .pm-tolerance-high { animation: pm-high-tolerance 3.8s step-end infinite; }
 }
 
-@keyframes pm-point-in { 0%, 4% { opacity: 0; } 8%, 100% { opacity: 1; } }
-@keyframes pm-vertex-in { 0%, 14% { opacity: 0; } 18%, 100% { opacity: 1; } }
-@keyframes pm-draw-line { 0%, 8% { stroke-dashoffset: 1; } 32%, 100% { stroke-dashoffset: 0; } }
+@media (hover: none) and (pointer: coarse) {
+  .pm-spacing-mouse { display: none; }
+  .pm-spacing-touch { opacity: 1; }
+}
+
+@keyframes pm-angle-aim-first { 0% { opacity: 1; } 9% { opacity: 0; } }
+@keyframes pm-angle-first { 0% { opacity: 0; } 9% { opacity: 1; } 47% { opacity: 0; } }
+@keyframes pm-angle-aim-vertex { 0% { opacity: 0; } 15% { opacity: 1; } 25% { opacity: 0; } }
+@keyframes pm-angle-vertex { 0% { opacity: 0; } 25% { opacity: 1; } 47% { opacity: 0; } }
+@keyframes pm-angle-first-leg { 0% { opacity: 0; } 25% { opacity: 1; } }
+@keyframes pm-angle-aim-last { 0% { opacity: 0; } 36% { opacity: 1; } 47% { opacity: 0; } }
+@keyframes pm-angle-result { 0% { opacity: 0; } 47% { opacity: 1; } }
 
 @keyframes pm-object-fit { 0%, 30% { opacity: 0; } 37%, 100% { opacity: 1; } }
 
@@ -36,46 +49,36 @@
   39%, 100% { opacity: 0; transform: scale(1); }
 }
 
+@keyframes pm-object-pointer {
+  0% { opacity: 0; transform: translate(7.68px, 5.12px); }
+  8% { opacity: 1; }
+  24%, 32% { opacity: 1; transform: translate(192px, 128px); }
+  39%, 100% { opacity: 0; transform: translate(192px, 128px); }
+}
+
 @keyframes pm-preview-layer-gap {
   0%, 19%, 53%, 100% { opacity: 0; }
-  23%, 49% { opacity: 1; }
+  25%, 49% { opacity: 1; }
 }
 
 @keyframes pm-preview-edge-gap {
   0%, 69%, 100% { opacity: 0; }
-  73%, 96% { opacity: 1; }
+  75%, 96% { opacity: 1; }
 }
 
 @keyframes pm-preview-pointer {
-  0%, 6% { opacity: 0; transform: translate(122px, 150px); }
-  12% { opacity: 1; }
+  0% { opacity: 0; transform: translate(124px, 106px); }
+  6%, 12% { opacity: 1; transform: translate(124px, 106px); }
   19%, 51% { opacity: 1; transform: translate(267px, 103px); }
   60% { opacity: 1; transform: translate(164px, 44px); }
   69%, 96% { opacity: 1; transform: translate(25px, 106px); }
   100% { opacity: 0; transform: translate(25px, 106px); }
 }
 
-@keyframes pm-left-snap {
-  0%, 4% { transform: translateX(-40px); }
-  20% { transform: translateX(-16px); }
-  25%, 100% { transform: translateX(0); }
+@keyframes pm-preview-modifier {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  97% { opacity: 0; }
 }
-@keyframes pm-right-snap {
-  0%, 24% { opacity: 0; transform: translateX(-68px); }
-  28% { opacity: 1; transform: translateX(-68px); }
-  40% { transform: translateX(-16px); }
-  45%, 100% { opacity: 1; transform: translateX(0); }
-}
-@keyframes pm-result-in { 0%, 44% { opacity: 0; } 50%, 100% { opacity: 1; } }
-
-@keyframes pm-cross-x {
-  0%, 5% { transform: translateX(-29px); }
-  24%, 100% { transform: translateX(0); }
-}
-@keyframes pm-cross-y {
-  0%, 26% { transform: translateY(-58px); }
-  44%, 100% { transform: translateY(0); }
-}
-
-@keyframes pm-low-tolerance { 0%, 48% { opacity: 1; } 52%, 100% { opacity: 0; } }
-@keyframes pm-high-tolerance { 0%, 48% { opacity: 0; } 52%, 100% { opacity: 1; } }
+@keyframes pm-low-tolerance { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes pm-high-tolerance { 0% { opacity: 0; } 50% { opacity: 1; } }

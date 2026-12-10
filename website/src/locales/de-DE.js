@@ -13,7 +13,7 @@ export default {
   proLink: "Gratisversion und Pro vergleichen", tryProbe: "Probier die Messsonde aus",
   spacingAlt: "Drei Farbkarten in Mintgrün, Rosa und Pfirsich. Zwischen den ersten beiden liegen 18 Pixel.",
   tools: "Auch kleine Abweichungen fallen auf", toolsIntro: "Prüfe Kanten und Ausrichtung und entdecke Details, die bei geringem Kontrast leicht untergehen.",
-  tolerance: "Toleranz", probeHint: "Bewege den Zeiger, um zu messen", probeTouchHint: "Tippe zum Messen auf eine Farbkarte oder einen Zwischenraum",
+  tolerance: "Toleranz", probeHint: "Bewege den Zeiger, um zu messen", probeTouchHint: "Berühren und ziehen, um zu messen",
   pauseMotion: "Demos anhalten", resumeMotion: "Demos abspielen",
   measurements: measurements([
     ["Objekterkennung", "Zieh einen Rahmen um ein Symbol oder Bedienelement, um seine sichtbaren Außenmaße zu bestimmen.", "Ein roter Rahmen mit rechtwinkligen Ecken umschließt das abgerundete Rechteck."],

@@ -21,7 +21,7 @@ html {
   --pm-card-border: rgba(22, 69, 221, 0.09);
   --pm-card-shadow: 0 16px 40px -12px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.025);
   --pm-probe-color: #ff3b30;
-  --pm-guide-color: #1165b4;
+  --pm-guide-color: #32ade6;
   --pm-creative-night: #071428;
   --pm-creative-text: #f5f9ff;
   --pm-creative-muted: #cbe0f8;
@@ -50,7 +50,6 @@ html {
   --pm-rule: rgba(148, 197, 255, 0.14);
   --pm-card-border: rgba(148, 197, 255, 0.16);
   --pm-card-shadow: 0 20px 46px -14px rgba(2, 8, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --pm-guide-color: #38bdf8;
   color-scheme: dark;
 }
 
@@ -534,7 +533,7 @@ html {
 }
 
 .pm-demo-canvas { display: block; width: 100%; height: auto; }
-.pm-probe-stage { aspect-ratio: 640 / 250; background: rgba(6, 19, 39, 0.18); }
+.pm-probe-stage { aspect-ratio: 640 / 250; background: rgba(6, 19, 39, 0.18); touch-action: none; }
 .pm-probe > .pm-demo-canvas {
   position: absolute;
   inset: 0;
@@ -599,33 +598,26 @@ html {
 
 .pm-tolerance-badge-text { fill: var(--pm-ink); font-size: 11.5px; font-weight: 600; }
 .pm-cover-title { fill: #fff; font: 600 22px Georgia, serif; }
-.pm-red-line, .pm-blue-line { stroke-width: 2; stroke-linecap: round; }
-.pm-red-line { stroke: var(--pm-probe-color); }
-.pm-probe .pm-red-line { stroke-linecap: butt; vector-effect: non-scaling-stroke; }
-.pm-blue-line { stroke: var(--pm-guide-color); }
+.pm-red-line { stroke: var(--pm-probe-color); stroke-width: 1.5; }
+.pm-probe-line, .pm-probe .pm-red-line { stroke-linecap: round; stroke-linejoin: round; }
+.pm-probe .pm-red-line { vector-effect: non-scaling-stroke; }
+.pm-blue-line { stroke: var(--pm-guide-color); stroke-width: 1; }
 .pm-red-tag rect { fill: var(--pm-probe-color); }
 .pm-blue-tag rect { fill: var(--pm-guide-color); }
 .pm-red-tag text, .pm-blue-tag text {
   fill: #fff;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 12px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  font-weight: 400;
   text-anchor: middle;
   dominant-baseline: central;
 }
 
-.pm-document-tag text { font-weight: 400; }
+.pm-blue-tag text { font-variant-numeric: tabular-nums; }
 
 .pm-spacing-annotation {
   fill: var(--pm-probe-color);
   fill-opacity: .2;
-  stroke: var(--pm-probe-color);
-  stroke-width: 1.5;
-}
-
-.pm-spacing-line {
-  fill: none;
   stroke: var(--pm-probe-color);
   stroke-width: 1.5;
 }

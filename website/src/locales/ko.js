@@ -13,7 +13,7 @@ export default {
   proLink: "무료 버전과 Pro 비교", tryProbe: "프로브로 간격 재보기",
   spacingAlt: "민트색, 분홍색, 복숭아색 카드가 나란히 있고, 첫 두 카드의 간격은 18픽셀입니다.",
   tools: "작은 차이까지 한눈에", toolsIntro: "눈으로 확인하기 어려운 정렬 오차와 대비가 낮은 경계도 찾아낼 수 있습니다.",
-  tolerance: "허용 오차", probeHint: "포인터를 움직여 측정하세요", probeTouchHint: "색상 카드나 빈 공간을 탭해 측정하세요",
+  tolerance: "허용 오차", probeHint: "포인터를 움직여 측정하세요", probeTouchHint: "터치한 채로 드래그하여 측정",
   pauseMotion: "데모 일시 정지", resumeMotion: "데모 재생",
   measurements: measurements([
     ["객체 감지", "아이콘이나 요소를 둘러싸면 눈에 보이는 영역의 크기를 측정할 수 있습니다.", "모서리가 직각인 빨간 테두리가 둥근 사각형을 감쌉니다."],

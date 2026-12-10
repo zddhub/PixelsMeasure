@@ -13,7 +13,7 @@ export default {
   proLink: "Confronta la versione gratuita e Pro", tryProbe: "Prova la sonda",
   spacingAlt: "Tre campioni color menta, rosa e pesca. I primi due distano 18 pixel.",
   tools: "I dettagli fanno la differenza", toolsIntro: "Controlla gli allineamenti e individua bordi e separazioni che a occhio si notano appena.",
-  tolerance: "Tolleranza", probeHint: "Sposta il puntatore per misurare", probeTouchHint: "Tocca un campione o uno spazio per misurarlo",
+  tolerance: "Tolleranza", probeHint: "Sposta il puntatore per misurare", probeTouchHint: "Tocca e trascina per misurare",
   pauseMotion: "Metti in pausa le demo", resumeMotion: "Riprendi le demo",
   measurements: measurements([
     ["Rilevamento degli oggetti", "Traccia un riquadro attorno a un’icona o a un elemento per misurarne l’ingombro visibile.", "Un riquadro rosso ad angoli retti racchiude il rettangolo arrotondato."],
