@@ -1,8 +1,7 @@
 .pm-tolerance-low { opacity: 0; }
-.pm-object-selection, .pm-object-pointer, .pm-spacing-pointer, .pm-spacing-edge-gap, .pm-spacing-option,
+.pm-spacing-pointer, .pm-spacing-edge-gap, .pm-spacing-option,
 .pm-spacing-touch, .pm-angle-aim-first, .pm-angle-aim-vertex, .pm-angle-aim-last,
 .pm-angle-first, .pm-angle-vertex { opacity: 0; }
-.pm-object-selection { transform-box: fill-box; transform-origin: top left; }
 .pm-demo-live { cursor: none; }
 .pm-measure-point { fill: var(--pm-probe-color); }
 .pm-aim-point { fill: none; stroke: var(--pm-probe-color); stroke-width: 1.5; }
@@ -16,9 +15,6 @@
   .pm-demo-running .pm-angle-first-leg { animation: pm-angle-first-leg 3.8s step-end infinite; }
   .pm-demo-running .pm-angle-aim-last { animation: pm-angle-aim-last 3.8s step-end infinite; }
   .pm-demo-running .pm-angle-result { animation: pm-angle-result 3.8s step-end infinite; }
-  .pm-demo-running .pm-object-selection { animation: pm-draw-selection 4s ease-in-out both infinite; }
-  .pm-demo-running .pm-object-pointer { animation: pm-object-pointer 4s ease-in-out both infinite; }
-  .pm-demo-running .pm-object-result { animation: pm-object-fit 4s both infinite; }
   .pm-demo-running .pm-spacing-layer-gap { animation: pm-preview-layer-gap 6.4s both infinite; }
   .pm-demo-running .pm-spacing-edge-gap { animation: pm-preview-edge-gap 6.4s both infinite; }
   .pm-demo-running .pm-spacing-pointer { animation: pm-preview-pointer 6.4s ease-in-out both infinite; }
@@ -39,22 +35,6 @@
 @keyframes pm-angle-first-leg { 0% { opacity: 0; } 25% { opacity: 1; } }
 @keyframes pm-angle-aim-last { 0% { opacity: 0; } 36% { opacity: 1; } 47% { opacity: 0; } }
 @keyframes pm-angle-result { 0% { opacity: 0; } 47% { opacity: 1; } }
-
-@keyframes pm-object-fit { 0%, 30% { opacity: 0; } 37%, 100% { opacity: 1; } }
-
-@keyframes pm-draw-selection {
-  0% { opacity: 0; transform: scale(.04); }
-  8% { opacity: 1; }
-  24%, 32% { opacity: 1; transform: scale(1); }
-  39%, 100% { opacity: 0; transform: scale(1); }
-}
-
-@keyframes pm-object-pointer {
-  0% { opacity: 0; transform: translate(7.68px, 5.12px); }
-  8% { opacity: 1; }
-  24%, 32% { opacity: 1; transform: translate(192px, 128px); }
-  39%, 100% { opacity: 0; transform: translate(192px, 128px); }
-}
 
 @keyframes pm-preview-layer-gap {
   0%, 19%, 53%, 100% { opacity: 0; }

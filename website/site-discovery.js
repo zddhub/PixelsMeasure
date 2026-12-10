@@ -222,7 +222,7 @@ function referenceHTML({ path, title, description, markdownPath = "", jsonLD = n
       <img src="${base}img/v5/app-icon.png" alt="" width="28" height="28">
       <span>PixelsMeasure</span>
     </a>
-    <a class="pm-ref-cta" href="${storeURL}">App Store</a>
+    <a class="pm-ref-cta" href="${base}#download">${escapeHTML(landingCopy[defaultLocale].nav[2])}</a>
   </header>
   <main>${content}</main>
   ${footer}

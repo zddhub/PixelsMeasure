@@ -15,7 +15,7 @@
         <select class="pm-language" v-model="locale" :aria-label="copy.language">
           <option v-for="{ tag, label } in siteLocales" :key="tag" :value="tag" :lang="tag">{{ label }}</option>
         </select>
-        <a class="pm-header-cta" :href="storeURL" :tabindex="scrolled ? 0 : -1" :aria-hidden="!scrolled">
+        <a class="pm-header-cta" href="#download" :tabindex="scrolled ? 0 : -1" :aria-hidden="!scrolled">
           {{ copy.nav[2] }}
         </a>
       </div>
@@ -24,13 +24,12 @@
 </template>
 
 <script>
-import { copyFor, imageBase, storeURL } from "../landing-copy";
+import { copyFor, imageBase } from "../landing-copy";
 import { localePath, siteLocales } from "../site-locales";
 
 export default {
   data: () => ({
     imageBase,
-    storeURL,
     siteLocales,
     sections: ["workflow", "tools", "download"],
     currentSection: window.location.hash.slice(1),

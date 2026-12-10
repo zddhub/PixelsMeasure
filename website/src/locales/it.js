@@ -21,7 +21,7 @@ export default {
     ["Mirino", "Verifica l’allineamento su entrambi gli assi e usa le coordinate del puntatore per trovare scostamenti di pochi pixel.", "Il mirino passa per l’opzione Card e mostra uno scostamento di 5 pixel negli elementi vicini."],
     ["Tolleranza di rilevamento", "Regola la sensibilità per ignorare ombre e separazioni appena visibili.", "Con la tolleranza a 32 anziché 8, la sonda supera la separazione a 336 pixel e arriva al bordo esterno a 480 pixel."]
   ]),
-  workflow: "Dallo screenshot al PNG con le misure",
+  workflow: "Misura. Annota. Condividi.",
   workflowSteps: workflowSteps([
     ["Apri un’immagine", "Apri uno screenshot, una foto o un mockup su Mac, iPhone o iPad.", "Bozza della pagina di iscrizione a un laboratorio di tipografia, senza misure."],
     ["Fissa le misure", "Segna dimensioni e distanze sull’immagine. Salva un documento modificabile per riprendere il lavoro quando vuoi.", "Una puntina indica che due misure sono state salvate sulla bozza."],

@@ -21,7 +21,7 @@ export default {
     ["Cruz", "Revisa la alineación en ambos ejes. Usa las coordenadas del puntero para encontrar elementos desfasados por unos cuantos píxeles.", "La cruz pasa por la opción Card y revela un desfase de 5 píxeles en los controles cercanos."],
     ["Tolerancia de detección", "Ajusta la sensibilidad para que una sombra o una separación con poco contraste no corte la medición.", "Al subir la tolerancia de 8 a 32, la sonda pasa de la división a 336 píxeles al borde exterior a 480 píxeles."]
   ]),
-  workflow: "De una captura a un PNG con medidas",
+  workflow: "Mide. Anota. Comparte.",
   workflowSteps: workflowSteps([
     ["Abre una imagen", "Abre una captura, una foto o un diseño en tu Mac, iPhone o iPad.", "Diseño sin anotaciones de la página de registro de un taller de tipografía."],
     ["Fija las medidas que quieras conservar", "Marca las dimensiones y los espacios en la imagen. Guarda el documento editable para retomar el trabajo después.", "Un alfiler indica que hay dos mediciones fijadas en el diseño."],

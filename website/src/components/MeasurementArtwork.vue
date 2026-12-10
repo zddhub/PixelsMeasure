@@ -34,17 +34,14 @@
 
     <g v-else-if="isObjectExample">
       <rect v-bind="objectBounds" :rx="objectRadius" fill="#b9ebd6"/>
-      <rect class="pm-object-selection pm-red-line" x="224" y="56" width="192" height="128"
-        fill="var(--pm-probe-color)" fill-opacity=".063" stroke-dasharray="4.5 4.5"/>
-      <image class="pm-object-pointer" :href="cursorImage" x="213" y="45" width="24" height="24"/>
-      <g class="pm-object-result">
-        <rect v-bind="objectBounds" :rx="mode === 'shape' ? objectRadius : 0"
-          :fill="mode === 'object' ? 'var(--pm-probe-color)' : 'none'" fill-opacity=".2"
-          stroke="var(--pm-probe-color)" stroke-width="1.5"/>
-        <g class="pm-red-tag" transform="translate(320 120)">
-          <rect :x="-objectLabelWidth / 2" y="-10" :width="objectLabelWidth" height="20" rx="10"/>
-          <text>{{ readout }}</text>
-        </g>
+      <rect class="pm-object-selection pm-red-line" v-bind="objectSelection.bounds" :rx="objectSelection.radius"
+        fill="var(--pm-probe-color)" :fill-opacity="objectSelection.fillOpacity"
+        :stroke-dasharray="objectSelection.dashes" :stroke-dashoffset="objectSelection.dashOffset"/>
+      <image v-if="objectSelection.dragging" :href="cursorImage" :x="objectSelection.cursor.x - 11"
+        :y="objectSelection.cursor.y - 11" width="24" height="24"/>
+      <g v-if="objectSelection.resolved" class="pm-red-tag" transform="translate(320 120)">
+        <rect :x="-objectLabelWidth / 2" y="-10" :width="objectLabelWidth" height="20" rx="10"/>
+        <text>{{ readout }}</text>
       </g>
     </g>
 
@@ -249,7 +246,7 @@ const crossStops = [
   { time: 1720, ...crossRest },
   { time: 4000, ...crossRest }
 ];
-const motionDurations = { spacing: demoDuration, line: 3800, cross: 4000, guides: 4600 };
+const motionDurations = { spacing: demoDuration, line: 3800, cross: 4000, guides: 4600, object: 4000, shape: 4000 };
 function pointOnPath(stops, time) {
   const nextIndex = stops.findIndex(stop => stop.time > time);
   if (nextIndex <= 0) return null;
@@ -265,6 +262,7 @@ function horizontalProbe(left, right, y) {
 
 const objectBounds = { x: 240, y: 72, width: 160, height: 96 };
 const objectRadius = 26;
+const objectSelectionMargin = 16;
 const objectSize = `${objectBounds.width} × ${objectBounds.height} px`;
 const geometryReadouts = {
   line: "215 px",
@@ -314,6 +312,31 @@ export default {
     },
     objectLabelWidth() {
       return this.mode === "shape" ? 138 : 84;
+    },
+    objectSelection() {
+      const time = this.autoplayMeasurement ? this.demoTime : motionDurations[this.mode];
+      const release = 1160;
+      const drag = clamp((time - 140) / 780, 0, 1);
+      const fit = 1 - (1 - clamp((time - release) / 420, 0, 1)) ** 3;
+      // The app keeps the outline dashed while fitting, then closes the gaps in place.
+      const solid = clamp((fit - .7) / .3, 0, 1);
+      const margin = objectSelectionMargin * (1 - fit);
+      const bounds = {
+        x: objectBounds.x - margin,
+        y: objectBounds.y - margin,
+        width: (objectBounds.width + 2 * margin) * drag,
+        height: (objectBounds.height + 2 * margin) * drag
+      };
+      return {
+        bounds,
+        radius: this.mode === "shape" ? objectRadius * fit : 0,
+        fillOpacity: this.mode === "object" ? .2 * solid : 0,
+        dashes: fit === 1 ? null : `${4.5 * (1 + solid)} ${4.5 * (1 - solid)}`,
+        dashOffset: fit === 1 ? null : -(time % 200) / 200 * 9,
+        resolved: fit === 1,
+        dragging: time >= 100 && time < release,
+        cursor: { x: bounds.x + bounds.width, y: bounds.y + bounds.height }
+      };
     },
     readout() {
       return geometryReadouts[this.mode];

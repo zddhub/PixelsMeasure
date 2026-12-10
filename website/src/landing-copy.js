@@ -45,7 +45,7 @@ export const landingCopy = {
       { mode: "cross", title: "Cross", body: "Compare two axes at once and read the pointer coordinates to spot controls that are a few pixels off.", alt: "Crosshair lines through the Card option reveal a five-pixel offset in neighboring controls." },
       { mode: "tolerance", title: "Edge detection tolerance", body: "Adjust detection sensitivity to look past shadows and low-contrast seams.", alt: "Changing tolerance from 8 to 32 moves the probe from a 336-pixel seam to the outer 480-pixel edge." }
     ],
-    workflow: "From a screenshot to an annotated PNG.",
+    workflow: "Measure it. Mark it. Share it.",
     workflowSteps: [
       {
         title: "Open a screenshot",
@@ -124,7 +124,7 @@ export const landingCopy = {
       { mode: "cross", title: "十字准线", body: "同时检查水平和垂直对齐，并读取指针坐标，发现相差几个像素的控件。", alt: "十字准线穿过 Card 选项，显示附近控件相差 5 像素。" },
       { mode: "tolerance", title: "边缘检测容差", body: "调整边缘检测容差，让测量跨过阴影或低对比度的分隔线。", alt: "容差从 8 调到 32 后，探针从 336 像素的分隔线移至 480 像素的外边界。" }
     ],
-    workflow: "从截图到带标注的 PNG。",
+    workflow: "测量、标注、分享",
     workflowSteps: [
       {
         title: "打开截图",

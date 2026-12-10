@@ -21,7 +21,7 @@ export default {
     ["Réticule", "Vérifiez l’alignement sur les deux axes et lisez les coordonnées du pointeur pour repérer les décalages de quelques pixels.", "Le réticule traverse l’option Card et révèle un décalage de 5 pixels entre les éléments voisins."],
     ["Tolérance de détection", "Réglez la sensibilité pour passer outre les ombres ou les séparations peu contrastées.", "En passant de 8 à 32, la sonde quitte la séparation à 336 pixels et atteint le bord extérieur à 480 pixels."]
   ]),
-  workflow: "De la capture d’écran au PNG annoté",
+  workflow: "Mesurez. Annotez. Partagez.",
   workflowSteps: workflowSteps([
     ["Ouvrez une image", "Importez une capture d’écran, une photo ou une maquette sur Mac, iPhone ou iPad.", "Maquette sans annotations de la page d’inscription à un atelier de typographie."],
     ["Épinglez les mesures utiles", "Indiquez les dimensions et les espacements sur l’image. Enregistrez un document modifiable pour reprendre vos mesures plus tard.", "Une punaise indique que deux mesures ont été conservées sur la maquette."],

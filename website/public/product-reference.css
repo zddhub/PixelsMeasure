@@ -1,3 +1,29 @@
+:root {
+  --pm-download-ink: #14274a;
+  --pm-accent-gradient-space: ;
+  --pm-accent-gradient: linear-gradient(102deg var(--pm-accent-gradient-space), #8ff1dc, #9abcff 50%, #f3b2eb);
+}
+
+@supports (background: linear-gradient(102deg in oklab, white, black)) {
+  :root { --pm-accent-gradient-space: in oklab; }
+}
+
+:is(.pm-ref-cta, .pm-header .pm-header-cta) {
+  background: var(--pm-accent-gradient);
+  color: var(--pm-download-ink);
+  box-shadow: inset 0 1px 0 #ffffff80, 0 5px 16px -5px #617ad773;
+}
+
+:is(.pm-ref-cta, .pm-header .pm-header-cta):hover {
+  color: var(--pm-download-ink);
+}
+
+@media (forced-colors: active) {
+  :is(.pm-ref-cta, .pm-header .pm-header-cta) {
+    outline: 1px solid ButtonText;
+  }
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -72,12 +98,9 @@ body.pm-reference,
   align-items: center;
   padding: 0.42rem 1rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  color: #ffffff;
   font-size: 0.875rem;
   font-weight: 650;
   text-decoration: none;
-  box-shadow: 0 4px 14px -3px rgba(29, 78, 216, 0.4);
 }
 
 .pm-ref-cta:hover {

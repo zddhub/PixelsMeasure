@@ -178,12 +178,9 @@ html {
   height: 35px;
   padding: 0 16px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  color: #ffffff !important;
   font-size: .875rem;
   font-weight: 650;
   letter-spacing: -.01em;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 16px -3px rgba(29, 78, 216, 0.42);
   opacity: 0;
   transform: translateY(-4px) scale(.95);
   pointer-events: none;
@@ -211,8 +208,7 @@ html {
 .pm-header-cta:hover {
   filter: brightness(1.06);
   transform: translateY(-1px) scale(1.01);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px -3px rgba(29, 78, 216, 0.52);
-  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 #ffffffa6, 0 8px 20px -4px #617ad78c;
 }
 
 /* Dark frosted glass header over Hero — seamless deep twilight at rest, lush glass blur while scrolling */
@@ -228,7 +224,7 @@ html {
   border-color: var(--pm-creative-rule);
 }
 
-.pm-header:has(+ main .pm-hero):not(.pm-header-scrolled) :is(a, .pm-language) {
+.pm-header:has(+ main .pm-hero):not(.pm-header-scrolled) :is(a:not(.pm-header-cta), .pm-language) {
   color: var(--pm-creative-text);
 }
 
@@ -340,10 +336,20 @@ html {
 }
 
 .pm-hero-accent {
-  background: linear-gradient(96deg, #bae6fd 0%, #c8f7e4 46%, #ffd7be 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #a7c7ff;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .pm-hero-accent {
+    background: var(--pm-accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .pm-hero-accent { background: none; color: CanvasText; }
 }
 
 .pm-hero .pm-hero-intro {

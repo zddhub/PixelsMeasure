@@ -21,7 +21,7 @@ export default {
     ["Fadenkreuz", "Prüfe beide Achsen zugleich. An den Zeigerkoordinaten erkennst du, ob ein Bedienelement um ein paar Pixel verrutscht ist.", "Das Fadenkreuz trifft die Option Card und zeigt einen Versatz von 5 Pixeln bei benachbarten Elementen."],
     ["Toleranz der Kantenerkennung", "Passe die Empfindlichkeit an, damit Schatten und schwach sichtbare Trennlinien die Messung nicht unterbrechen.", "Bei Toleranz 32 statt 8 misst die Sonde bis zur Außenkante bei 480 statt bis zur Trennlinie bei 336 Pixeln."]
   ]),
-  workflow: "Vom Screenshot zum PNG mit Maßangaben",
+  workflow: "Messen. Markieren. Teilen.",
   workflowSteps: workflowSteps([
     ["Öffne ein Bild", "Öffne einen Screenshot, ein Foto oder einen Entwurf auf deinem Mac, iPhone oder iPad.", "Entwurf einer Anmeldeseite für einen Typografie-Workshop, noch ohne Maßangaben."],
     ["Hefte Messwerte an", "Markiere Maße und Abstände im Bild. Speichere ein bearbeitbares Dokument, um später weiterzumessen.", "Eine Stecknadel kennzeichnet zwei gespeicherte Messungen im Entwurf."],
