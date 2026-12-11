@@ -854,11 +854,12 @@ html {
 
 .pm-live-media {
   justify-self: end;
+  width: min(100%, 320px);
 }
 
 .pm-live-media img {
   display: block;
-  width: min(100%, 320px);
+  width: 100%;
   height: auto;
   aspect-ratio: 310 / 166;
   border-radius: 14px;
@@ -1405,8 +1406,7 @@ html {
   .pm-workflow-grid, .pm-download-inner { grid-template-columns: 1fr; }
   .pm-workflow-grid { gap: 28px; }
   .pm-live-workflow { grid-template-columns: 1fr; border-radius: 22px; }
-  .pm-live-media { justify-self: start; }
-  .pm-live-media img { width: min(100%, 270px); }
+  .pm-live-media { justify-self: start; width: min(100%, 270px); }
   .pm-workflow-art { aspect-ratio: 2.1; }
   .pm-measurement-copy { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .pm-measurement-art svg { height: clamp(195px, 56vw, 270px); }
