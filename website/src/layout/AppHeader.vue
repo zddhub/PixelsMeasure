@@ -12,7 +12,7 @@
         </a>
       </nav>
       <div class="pm-header-end">
-        <select class="pm-language" v-model="locale" :aria-label="copy.language">
+        <select id="pm-language" name="language" class="pm-language" v-model="locale" :aria-label="copy.language">
           <option v-for="{ tag, label } in siteLocales" :key="tag" :value="tag" :lang="tag">{{ label }}</option>
         </select>
         <a class="pm-header-cta" href="#download" :tabindex="scrolled ? 0 : -1" :aria-hidden="!scrolled">
